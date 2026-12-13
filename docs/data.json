@@ -23,6 +23,23 @@
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/c0.mp3",
+     "name": "c0",
+     "what": "silence"
+    },
+    {
+     "file": "audio/c1.mp3",
+     "name": "c1",
+     "what": "a steady 440 Hz tone (A4)"
+    },
+    {
+     "file": "audio/c2.mp3",
+     "name": "c2",
+     "what": "5 beeps at irregular times"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -346,6 +363,13 @@
      "false_alarms": 1
     }
    },
+   "clips": [
+    {
+     "file": "audio/t1.mp3",
+     "name": "t1",
+     "what": "drum loop: a kick 0.15 s late at 4.06 s, a snare 0.12 s early at 5.75 s"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -548,6 +572,13 @@
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/t2.mp3",
+     "name": "t2",
+     "what": "pad from 0 s, bass 2.61 s, hats 5.22 s, lead 10.43 s, riser 13.04 to 18.26 s"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -847,6 +878,48 @@
      "direction_right": 10
     }
    },
+   "clips": [
+    {
+     "file": "audio/p1o.mp3",
+     "name": "p1o",
+     "what": "original (pair p1)"
+    },
+    {
+     "file": "audio/p1m.mp3",
+     "name": "p1m",
+     "what": "changed (pair p1)"
+    },
+    {
+     "file": "audio/p2o.mp3",
+     "name": "p2o",
+     "what": "original (pair p2)"
+    },
+    {
+     "file": "audio/p2m.mp3",
+     "name": "p2m",
+     "what": "changed (pair p2)"
+    },
+    {
+     "file": "audio/p3o.mp3",
+     "name": "p3o",
+     "what": "original (pair p3)"
+    },
+    {
+     "file": "audio/p3m.mp3",
+     "name": "p3m",
+     "what": "changed (pair p3)"
+    },
+    {
+     "file": "audio/p4o.mp3",
+     "name": "p4o",
+     "what": "original (pair p4)"
+    },
+    {
+     "file": "audio/p4m.mp3",
+     "name": "p4m",
+     "what": "changed (pair p4)"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -1542,6 +1615,38 @@
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s4_d1.mp3",
+     "name": "s4_d1",
+     "what": "wave saw, brightness bright, envelope sustained, unison thin, distortion clean, sub no"
+    },
+    {
+     "file": "audio/s4_d2.mp3",
+     "name": "s4_d2",
+     "what": "wave square, brightness dark, envelope pluck, unison thin, distortion clean, sub yes"
+    },
+    {
+     "file": "audio/s4_d3.mp3",
+     "name": "s4_d3",
+     "what": "wave saw, brightness bright, envelope pad, unison thick, distortion clean, sub no"
+    },
+    {
+     "file": "audio/s4_d4.mp3",
+     "name": "s4_d4",
+     "what": "wave triangle, brightness dark, envelope pluck, unison thin, distortion clean, sub no"
+    },
+    {
+     "file": "audio/s4_d5.mp3",
+     "name": "s4_d5",
+     "what": "wave saw, envelope sustained, unison thick, distortion driven, sub yes"
+    },
+    {
+     "file": "audio/s4_d6.mp3",
+     "name": "s4_d6",
+     "what": "wave square, brightness bright, envelope pad, unison thin, distortion driven, sub no"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -2024,6 +2129,48 @@
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s5_M0.mp3",
+     "name": "s5_M0",
+     "what": "static: nothing moves"
+    },
+    {
+     "file": "audio/s5_M1.mp3",
+     "name": "s5_M1",
+     "what": "filter moves at 1.0 Hz"
+    },
+    {
+     "file": "audio/s5_M2.mp3",
+     "name": "s5_M2",
+     "what": "filter moves at 4.0 Hz"
+    },
+    {
+     "file": "audio/s5_M3.mp3",
+     "name": "s5_M3",
+     "what": "wavetable moves at 0.5 Hz"
+    },
+    {
+     "file": "audio/s5_M4.mp3",
+     "name": "s5_M4",
+     "what": "pitch moves at 5.0 Hz"
+    },
+    {
+     "file": "audio/s5_M5.mp3",
+     "name": "s5_M5",
+     "what": "loudness moves at 3.0 Hz"
+    },
+    {
+     "file": "audio/s5_M6.mp3",
+     "name": "s5_M6",
+     "what": "filter moves at per note Hz"
+    },
+    {
+     "file": "audio/s5_M7.mp3",
+     "name": "s5_M7",
+     "what": "wavetable, filter moves at [0.5, 3.0] Hz"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -2657,6 +2804,98 @@
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s6_k1_ref.mp3",
+     "name": "s6_k1_ref",
+     "what": "reference (set k1, knob: filter cutoff)"
+    },
+    {
+     "file": "audio/s6_k1_near.mp3",
+     "name": "s6_k1_near",
+     "what": "near candidate (set k1, knob: filter cutoff)"
+    },
+    {
+     "file": "audio/s6_k1_far.mp3",
+     "name": "s6_k1_far",
+     "what": "far candidate (set k1, knob: filter cutoff)"
+    },
+    {
+     "file": "audio/s6_k2_ref.mp3",
+     "name": "s6_k2_ref",
+     "what": "reference (set k2, knob: resonance)"
+    },
+    {
+     "file": "audio/s6_k2_near.mp3",
+     "name": "s6_k2_near",
+     "what": "near candidate (set k2, knob: resonance)"
+    },
+    {
+     "file": "audio/s6_k2_far.mp3",
+     "name": "s6_k2_far",
+     "what": "far candidate (set k2, knob: resonance)"
+    },
+    {
+     "file": "audio/s6_k3_ref.mp3",
+     "name": "s6_k3_ref",
+     "what": "reference (set k3, knob: attack)"
+    },
+    {
+     "file": "audio/s6_k3_far.mp3",
+     "name": "s6_k3_far",
+     "what": "far candidate (set k3, knob: attack)"
+    },
+    {
+     "file": "audio/s6_k3_near.mp3",
+     "name": "s6_k3_near",
+     "what": "near candidate (set k3, knob: attack)"
+    },
+    {
+     "file": "audio/s6_k4_ref.mp3",
+     "name": "s6_k4_ref",
+     "what": "reference (set k4, knob: drive)"
+    },
+    {
+     "file": "audio/s6_k4_near.mp3",
+     "name": "s6_k4_near",
+     "what": "near candidate (set k4, knob: drive)"
+    },
+    {
+     "file": "audio/s6_k4_far.mp3",
+     "name": "s6_k4_far",
+     "what": "far candidate (set k4, knob: drive)"
+    },
+    {
+     "file": "audio/s6_k5_ref.mp3",
+     "name": "s6_k5_ref",
+     "what": "reference (set k5, knob: unison detune)"
+    },
+    {
+     "file": "audio/s6_k5_far.mp3",
+     "name": "s6_k5_far",
+     "what": "far candidate (set k5, knob: unison detune)"
+    },
+    {
+     "file": "audio/s6_k5_near.mp3",
+     "name": "s6_k5_near",
+     "what": "near candidate (set k5, knob: unison detune)"
+    },
+    {
+     "file": "audio/s6_k6_ref.mp3",
+     "name": "s6_k6_ref",
+     "what": "reference (set k6, knob: release)"
+    },
+    {
+     "file": "audio/s6_k6_near.mp3",
+     "name": "s6_k6_near",
+     "what": "near candidate (set k6, knob: release)"
+    },
+    {
+     "file": "audio/s6_k6_far.mp3",
+     "name": "s6_k6_far",
+     "what": "far candidate (set k6, knob: release)"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -3188,6 +3427,13 @@
      "false_alarms": 8
     }
    },
+   "clips": [
+    {
+     "file": "audio/s7_reel.mp3",
+     "name": "s7_reel",
+     "what": "music bed with 25 logged sound effects"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -3672,6 +3918,7 @@
     "astra": {},
     "neon": {}
    },
+   "clips": [],
    "runs": {
     "astra": [
      {
@@ -4097,6 +4344,48 @@
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s9_r1_ref.mp3",
+     "name": "s9_r1_ref",
+     "what": "reference render"
+    },
+    {
+     "file": "audio/s9_r1_new.mp3",
+     "name": "s9_r1_new",
+     "what": "new render: dropout / click at 4.22 s"
+    },
+    {
+     "file": "audio/s9_r2_ref.mp3",
+     "name": "s9_r2_ref",
+     "what": "reference render"
+    },
+    {
+     "file": "audio/s9_r2_new.mp3",
+     "name": "s9_r2_new",
+     "what": "new render: reverb tail cut short at 15.12 s"
+    },
+    {
+     "file": "audio/s9_r3_ref.mp3",
+     "name": "s9_r3_ref",
+     "what": "reference render"
+    },
+    {
+     "file": "audio/s9_r3_new.mp3",
+     "name": "s9_r3_new",
+     "what": "new render: clip a beat late (timing) at 1.88 s"
+    },
+    {
+     "file": "audio/s9_r4_ref.mp3",
+     "name": "s9_r4_ref",
+     "what": "reference render"
+    },
+    {
+     "file": "audio/s9_r4_new.mp3",
+     "name": "s9_r4_new",
+     "what": "new render: identical"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -4423,6 +4712,48 @@
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s10_dry.mp3",
+     "name": "s10_dry",
+     "what": "dry phrase"
+    },
+    {
+     "file": "audio/s10_bitcrush.mp3",
+     "name": "s10_bitcrush",
+     "what": "through: bitcrush"
+    },
+    {
+     "file": "audio/s10_chorus.mp3",
+     "name": "s10_chorus",
+     "what": "through: chorus"
+    },
+    {
+     "file": "audio/s10_delay.mp3",
+     "name": "s10_delay",
+     "what": "through: delay"
+    },
+    {
+     "file": "audio/s10_none.mp3",
+     "name": "s10_none",
+     "what": "through: none"
+    },
+    {
+     "file": "audio/s10_reverb.mp3",
+     "name": "s10_reverb",
+     "what": "through: reverb"
+    },
+    {
+     "file": "audio/s10_tape.mp3",
+     "name": "s10_tape",
+     "what": "through: tape"
+    },
+    {
+     "file": "audio/s10_vinyl.mp3",
+     "name": "s10_vinyl",
+     "what": "through: vinyl"
+    }
+   ],
    "runs": {
     "astra": [
      {

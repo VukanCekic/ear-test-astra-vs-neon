@@ -13,49 +13,60 @@
   --ink-2: #4a5059;
   --ink-3: #5a6069;
   --rule: #d4d8dd;
-  --astra: #1d5fd1;          /* series 1 */
+  --astra: #1d5fd1;          /* series 1: fills and text */
   --astra-pale: #dbe6fa;
-  --neon: #c2410c;           /* series 2 */
+  --neon: #c2410c;           /* series 2: fills */
+  --neon-ink: #b03a0a;       /* series 2 as text: 4.5:1 on the ground too */
   --neon-pale: #f8e1d5;
-  --ok: #1a7f37;
-  --bad: #b42318;
+  --hover: #eef1f4;
   --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
-  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 72px;
   --r: 6px;
-  --t-hero: clamp(30px, 6vw, 52px);
-  --t-h2: 24px; --t-body: 16px; --t-small: 14px; --t-meta: 13px;
+  --t-hero: clamp(32px, 5.4vw, 56px);
+  --t-find: clamp(18px, 2.3vw, 23px);
+  --t-h2: 26px; --t-h3: 19px; --t-body: 16px; --t-small: 14px; --t-meta: 13px;
   --ease: cubic-bezier(.23, 1, .32, 1);
 }
 * { box-sizing: border-box; }
 html { background: var(--ground); }
 body { margin: 0; color: var(--ink); font: var(--t-body)/1.6 var(--sans); }
-.ear { max-width: 960px; margin: 0 auto; padding: var(--s5) var(--s4) var(--s6); }
-.ear a { color: var(--astra); text-underline-offset: 2px; }
-.ear a:focus-visible, .ear summary:focus-visible, .ear button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+::selection { background: var(--astra-pale); color: var(--ink); }
+.ear { max-width: 1000px; margin: 0 auto; padding: var(--s5) var(--s4) var(--s6); }
+.ear a { color: var(--astra); text-underline-offset: 3px; }
+.ear a:focus-visible, .ear summary:focus-visible, .ear button:focus-visible, .ear audio:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.ear [id] { scroll-margin-top: var(--s3); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.va { color: var(--astra); } .vn { color: var(--neon-ink); }
+code { font: .92em var(--mono); }
 
-/* tier 1: the answer */
-.ear-head h1 { font-size: var(--t-hero); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 var(--s3); max-width: 15ch; }
-.ear-find { font-size: clamp(19px, 2.6vw, 24px); line-height: 1.4; margin: 0 0 var(--s3); max-width: 46ch; }
+/* tier 1: the question and the finding */
+.ear-head h1 { font-size: var(--t-hero); line-height: 1.06; letter-spacing: -0.025em; margin: 0 0 var(--s3); max-width: 19ch; text-wrap: balance; }
+.ear-find { font-size: var(--t-find); line-height: 1.42; margin: 0 0 var(--s4); max-width: 50ch; text-wrap: pretty; }
 .ear-find .a { color: var(--astra); font-weight: 650; }
-.ear-find .n { color: var(--neon); font-weight: 650; }
-.ear-meta { color: var(--ink-3); font-size: var(--t-meta); margin: 0; }
+.ear-find .n { color: var(--neon-ink); font-weight: 650; }
+.ear-note { margin: 0 0 var(--s3); max-width: 72ch; padding: var(--s2) var(--s3); border-left: 3px solid var(--ink-3); color: var(--ink); font-size: var(--t-small); line-height: 1.55; }
+.facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 0; color: var(--ink-3); font-size: var(--t-meta); }
+.facts li:not(:last-child)::after { content: "\00b7"; margin: 0 .5em; }
 
-/* the score board: signature move = paired meters with the run range drawn as a whisker */
-.board { background: var(--paper); border-radius: var(--r); padding: var(--s4); margin: var(--s5) 0; }
-.board h2, .ear section > h2 { font-size: var(--t-h2); line-height: 1.25; margin: 0 0 var(--s2); }
-.board .sub { color: var(--ink-2); font-size: var(--t-small); margin: 0 0 var(--s4); }
-.legend { display: flex; gap: var(--s1) var(--s4); flex-wrap: wrap; font-size: var(--t-small); margin-bottom: var(--s3); }
+/* the score board: paired meters with the run range drawn as a whisker */
+.board { background: var(--paper); border-radius: var(--r); padding: var(--s4) var(--s4) var(--s3); margin: var(--s5) 0 0; }
+.board h2, .ear section > h2 { font-size: var(--t-h2); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 var(--s2); }
+.board .sub { color: var(--ink-2); font-size: var(--t-small); margin: 0 0 var(--s3); }
+.board-key { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s1) var(--s4); padding-bottom: var(--s2); border-bottom: 1px solid var(--rule); }
+.legend { display: flex; gap: var(--s1) var(--s4); flex-wrap: wrap; font-size: var(--t-small); }
 .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .legend .la::before { background: var(--astra); }
 .legend .ln::before { background: var(--neon); }
-.row { display: grid; grid-template-columns: minmax(150px, 230px) 1fr 92px; gap: var(--s1) var(--s3); align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); }
-.row:first-of-type { border-top: 0; }
-.row .stage { font-size: var(--t-small); line-height: 1.35; }
-.row .stage a { color: var(--ink); text-decoration: none; }
+.board-key a, .foot a { display: inline-flex; align-items: center; min-height: 24px; }
+.board-key a { font-size: var(--t-small); }
+.row { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr) 64px; grid-template-areas: "stage meters vals" "lead meters vals"; column-gap: var(--s4); row-gap: 0; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); }
+.row:first-child { border-top: 0; }
+.row .stage { grid-area: stage; align-self: end; display: flex; gap: .5em; align-items: center; font-size: var(--t-small); line-height: 1.35; font-weight: 600; }
+.row .stage .num { font-weight: 400; color: var(--ink-3); min-width: 1.4em; }
+.row .stage a { color: var(--ink); text-decoration: none; display: flex; align-items: center; min-height: 24px; }
 .row .stage a:hover { text-decoration: underline; }
-.meters { display: grid; gap: 5px; }
+.meters { grid-area: meters; display: grid; gap: 5px; }
 .meter { position: relative; height: 14px; background: var(--ground); border-radius: 2px; }
 .meter .fill { position: absolute; inset: 0 auto 0 0; border-radius: 2px; }
 .meter.a .fill { background: var(--astra); }
@@ -63,54 +74,103 @@ body { margin: 0; color: var(--ink); font: var(--t-body)/1.6 var(--sans); }
 .meter .range { position: absolute; top: 50%; height: 2px; background: var(--ink); opacity: .55; }
 .meter .range::before, .meter .range::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--ink); }
 .meter .range::before { left: 0; } .meter .range::after { right: 0; }
-.vals { font-family: var(--mono); font-size: var(--t-meta); line-height: 19px; text-align: right; }
-.vals .va { color: var(--astra); } .vals .vn { color: var(--neon); }
-.lead { grid-column: 2 / 4; font-size: var(--t-meta); color: var(--ink-3); }
+.vals { grid-area: vals; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--t-meta); line-height: 19px; text-align: right; font-weight: 600; }
+.lead { grid-area: lead; align-self: start; padding-left: 1.9em; font-size: var(--t-meta); line-height: 1.45; color: var(--ink-3); }
 .lead b { font-weight: 600; color: var(--ink-2); }
 
 /* tier 2 */
 .ear section { margin: var(--s6) 0 0; }
-.takes { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: var(--s3); }
-.take h3 { font-size: 18px; margin: 0 0 var(--s2); line-height: 1.3; }
-.take p { margin: 0; color: var(--ink-2); }
-.take { border-left: 3px solid var(--rule); padding-left: var(--s3); }
-.take.ta { border-color: var(--astra); } .take.tn { border-color: var(--neon); }
-.ear p.body { max-width: 68ch; }
+.ear p.body { max-width: 68ch; margin: 0; }
+.takes { margin-top: var(--s3); }
+.take { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: var(--s2) var(--s4); padding: var(--s4) 0; border-top: 1px solid var(--rule); }
+.take:last-child { border-bottom: 1px solid var(--rule); }
+.take h3 { font-size: var(--t-h3); line-height: 1.3; margin: 0; padding-left: var(--s3); border-left: 3px solid var(--ink-3); align-self: start; }
+.take.ta h3 { border-color: var(--astra); } .take.tn h3 { border-color: var(--neon); }
+.take ul { margin: 0; padding-left: 1.15em; display: grid; gap: var(--s2); color: var(--ink-2); max-width: 70ch; }
+.take li::marker { color: var(--ink-3); }
+.take .va, .take .vn { font-weight: 650; font-variant-numeric: tabular-nums; }
+.take li.order { color: var(--ink); }
 
-/* stage evidence */
+.trap { background: var(--paper); border-radius: var(--r); padding: var(--s4); }
+.ear section.trap > h2 { font-size: 22px; }
+
+/* every test */
+.ev-intro { margin-bottom: var(--s3) !important; }
 details.ev { background: var(--paper); border-radius: var(--r); margin: var(--s2) 0; }
-details.ev > summary { cursor: pointer; padding: var(--s3); display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: baseline; list-style: none; min-height: 44px; }
+details.ev > summary { cursor: pointer; padding: 10px var(--s3); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: center; list-style: none; min-height: 48px; border-radius: var(--r); }
 details.ev > summary::-webkit-details-marker { display: none; }
-details.ev > summary .t { font-weight: 600; }
-details.ev > summary .t::before { content: "+"; display: inline-block; width: 1.2em; color: var(--ink-3); font-family: var(--mono); }
+details.ev > summary .t { font-weight: 600; display: flex; gap: .3em; }
+details.ev > summary .t::before { content: "+"; flex: none; width: 1.2em; color: var(--ink-3); font-family: var(--mono); }
 details.ev[open] > summary .t::before { content: "\2212"; }
-details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
-.evb { padding: 0 var(--s3) var(--s3); }
-.evb h3 { font-size: var(--t-small); margin: var(--s3) 0 var(--s1); color: var(--ink-2); }
+details.ev > summary .sc { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px var(--s3); font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: var(--t-meta); font-weight: 600; }
+details.ev > summary .sc .cl { color: var(--ink-3); font-weight: 400; font-family: var(--sans); }
+details.ev[open] > summary { border-bottom: 1px solid var(--rule); border-radius: var(--r) var(--r) 0 0; }
+.evb { padding: var(--s2) var(--s3) var(--s4); }
+.evb h3 { font-size: var(--t-small); margin: var(--s4) 0 var(--s2); color: var(--ink); }
+.evb > p { margin: 0; max-width: 75ch; }
+.evb .note { color: var(--ink-2); margin-top: var(--s3); }
+.evb .clips { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3) var(--s4); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.evb .clips.c1 { grid-template-columns: minmax(0, 1fr); }
+.evb .clip { display: grid; gap: var(--s1); align-content: start; min-width: 0; }
+.evb .clip-what { font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); }
+.evb .clips.c1 .clip { grid-template-columns: minmax(0, 1fr) minmax(240px, 360px); align-items: center; gap: var(--s2) var(--s4); }
+.evb .clip audio { width: 100%; height: 40px; display: block; }
+.evb .pt { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--s4); }
 .evb pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: var(--t-meta)/1.5 var(--mono); background: var(--ground); padding: var(--s2) var(--s3); border-radius: 4px; max-height: 340px; overflow: auto; }
-.runs { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.runs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s3) var(--s4); align-items: start; }
+.runcol { display: grid; gap: var(--s3); min-width: 0; }
 .run h4 { margin: 0 0 var(--s1); font-size: var(--t-meta); font-weight: 600; }
-.run.a h4 { color: var(--astra); } .run.n h4 { color: var(--neon); }
+.run.a h4 { color: var(--astra); } .run.n h4 { color: var(--neon-ink); }
 .run .tools { font-size: 12px; color: var(--ink-3); margin: 4px 0 0; }
 
 /* tier 3 */
-.method dl { display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; }
+.method dl { display: grid; grid-template-columns: minmax(120px, 170px) minmax(0, 1fr); gap: var(--s3) var(--s4); margin: var(--s4) 0 0; }
 .method dt { font-weight: 600; font-size: var(--t-small); }
-.method dd { margin: 0; color: var(--ink-2); font-size: var(--t-small); }
-.foot { margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--rule); color: var(--ink-3); font-size: var(--t-meta); }
+.method dd { margin: 0; color: var(--ink-2); font-size: var(--t-small); max-width: 78ch; }
+.method dd ul { margin: 0; padding-left: 1.15em; display: grid; gap: 6px; }
+.method dd ul ul { margin-top: 6px; }
+.method dt#limits { color: var(--ink); }
+.foot { margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--rule); color: var(--ink-3); font-size: var(--t-meta); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); }
+.foot p { margin: 0; }
 
+@media (max-width: 860px) {
+  .evb .pt { grid-template-columns: minmax(0, 1fr); }
+  .take { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .evb .clips, .evb .clips.c1 { grid-template-columns: minmax(0, 1fr); }
+  .evb .clips.c1 .clip { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+  .runs { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 721px) {
+  .evb .clips.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .evb .clips.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 640px) {
   .ear { padding: var(--s4) var(--s3) var(--s5); }
-  .board { padding: var(--s3); margin-left: calc(-1 * var(--s2)); margin-right: calc(-1 * var(--s2)); }
-  .row { grid-template-columns: 1fr 78px; }
-  .row .stage { grid-column: 1 / 3; }
-  .lead { grid-column: 1 / 3; }
-  .method dl { grid-template-columns: 1fr; gap: 2px; }
-  .method dd { margin-bottom: var(--s2); }
+  .ear-find { margin-bottom: var(--s3); }
+  .board { padding: var(--s3) var(--s3) var(--s2); margin: var(--s4) calc(-1 * var(--s2)) 0; }
+  .row { grid-template-columns: minmax(0, 1fr) 58px; grid-template-areas: "stage stage" "meters vals" "lead lead"; row-gap: 2px; padding: 6px 0 10px; }
+  .row .stage a { min-height: 44px; flex: 1; }
+  .board-key a, .foot a { min-height: 44px; }
+  .lead { padding-left: 0; margin-top: 2px; }
+  .ear section { margin-top: var(--s5); }
+  .trap { padding: var(--s3); margin-left: calc(-1 * var(--s2)); margin-right: calc(-1 * var(--s2)); }
+  details.ev { margin-left: calc(-1 * var(--s2)); margin-right: calc(-1 * var(--s2)); }
+  details.ev > summary { grid-template-columns: minmax(0, 1fr); padding: 10px var(--s3); }
+  details.ev > summary .sc { justify-content: flex-start; padding-left: 1.5em; }
+  .method dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .method dd { margin-bottom: var(--s3); }
 }
 @media (prefers-reduced-motion: no-preference) {
   details.ev > summary { transition: background-color 150ms var(--ease); }
-  details.ev > summary:hover { background: #eef1f4; }
+}
+@media (hover: hover) and (pointer: fine) {
+  details.ev > summary:hover { background: var(--hover); }
+}
+@media (forced-colors: active) {
+  .meter { border: 1px solid CanvasText; }
+  .meter .fill { background: CanvasText !important; }
 }
 </style>
 </head>
@@ -120,27 +180,30 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     <h1>Which AI agent hears audio better?</h1>
     <p class="ear-find"><span class="a">GPT-6.3 Astra in Codex</span> is far ahead on <em>when</em>: when parts come in, and what moves in a synth and how fast.
       <span class="n">Gemini 4 Neon in Antigravity</span> is level on comparing two clips, but its answers depend on which clip comes first.</p>
-    <p class="ear-meta">This compares each model through its own agent tool (Codex's video tool, Antigravity's file reader), so a gap can come from how the tool hands over the audio, not only from the model.</p>
-    <p class="ear-meta">11 listening tests · 3 runs per model per test · scored by a script against known answers · 13 Dec 2026 · every answer is below</p>
+    <p class="ear-note">This compares each model through its own agent tool (Codex's video tool, Antigravity's file reader), so a gap can come from how the tool hands over the audio, not only from the model.</p>
+    <ul class="facts"><li>11 listening tests</li><li>3 runs per model per test</li><li>scored by a script against known answers</li><li>13 Dec 2026</li><li>every answer is below</li></ul>
   </header>
 
   <div class="board" id="scores">
     <h2>Score per test</h2>
     <p class="sub">Bar = mean of 3 runs. Whisker = lowest to highest run. 100 % = every point in the key. * = question first written while testing Astra.</p>
-    <div class="legend" aria-hidden="true"><span class="la">GPT-6.3 Astra · high (Codex)</span><span class="ln">Gemini 4 Neon · high (Antigravity)</span></div>
+    <div class="board-key">
+      <div class="legend" aria-hidden="true"><span class="la">GPT-6.3 Astra · high (Codex)</span><span class="ln">Gemini 4 Neon · high (Antigravity)</span></div>
+      <a href="#limits">Limits of this test</a>
+    </div>
     <div id="rows"></div>
   </div>
 
   <section id="what-it-means">
     <h2>What it means if you work with audio</h2>
     <div class="takes">
-      <div class="take ta"><h3>Ask Astra <em>when</em></h3><p id="take-a"></p></div>
-      <div class="take tn"><h3>Comparing two clips: about level</h3><p id="take-n"></p></div>
-      <div class="take"><h3>Neither finds sound effects well</h3><p id="take-x"></p></div>
+      <div class="take ta"><h3>Ask Astra <em>when</em></h3><ul id="take-a"></ul></div>
+      <div class="take tn"><h3>Comparing two clips: about level</h3><ul id="take-n"></ul></div>
+      <div class="take"><h3>Neither finds sound effects well</h3><ul id="take-x"></ul></div>
     </div>
   </section>
 
-  <section id="gotcha">
+  <section id="gotcha" class="trap">
     <h2>The trap: Gemini gets no sound from an MP4 in Antigravity</h2>
     <p class="body">Codex's video tool hears an MP4's audio track, so Astra gets MP4s (a black picture plus the audio). Antigravity's
       file reader gave Gemini only the video frames of the same MP4 &mdash; it answered that it saw "8 black video frames" with
@@ -150,7 +213,7 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
 
   <section id="evidence">
     <h2>Every test, every answer</h2>
-    <p class="body">Each test shows the exact prompt (identical for both models apart from the file type), the right answer, how it was scored,
+    <p class="body ev-intro">Each test shows the exact prompt (identical for both models apart from the file type), the right answer, how it was scored,
       and both models' raw answers for every run.</p>
     <div id="ev"></div>
   </section>
@@ -167,15 +230,26 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
       <dt>Scoring</dt><dd>A script compares each answer with the answer key the clips were generated from. No model and no person grades.</dd>
       <dt>Clips</dt><dd>Tests 0-3 and 10 are synthetic. Test 9 is a techno excerpt made with ACE-Step, with a reverb tail added. Tests 4-6 are renders of a software synth with known settings. Test 7 is an edit bed
         with 25 logged sound effects. Test 8 is 14 s of a released song (not shared here), scored against a hand-made part map.</dd>
-      <dt>Limits</dt><dd>3 runs per test and some tests have only 2 to 6 scored items, with no confidence intervals, so only big gaps mean something. Test 10 was too easy for both. Tests 1 and 7 score hits; false alarms are shown but not subtracted. The prompt header names "video_view" as an example tool, which is Codex's tool name. Most MP4s carry a black video track a few seconds longer than the audio; the audio is the same as the MP3.
-        Some tests are easy to score on by guessing: answering every part at 0 s scores 80 % on test 8, and one fixed answer for every patch scores 57 % on test 4.
-        Test 1 is 6 of 6 hits against 3 of 6, which is not significant on its own (Fisher exact p &asymp; 0.18).
-        Three scoring rules were fixed after review, for both models: a rounding error on time tolerances (Neon's test 0 went from 62 to 65 %), word matching in tests 4 and 6 (no score changed), and test 9, where moving a bar one beat late leaves one beat of silence, so "dropout" at that time now counts (Astra went from 71 to 100 %, Neon from 57 to 67 %).
-        The questions for tests 5 and 8 were first written while testing Astra. Two Neon runs hit a tool error before listening and were rerun.</dd>
+      <dt id="limits">Limits</dt><dd><ul>
+        <li>3 runs per test and some tests have only 2 to 6 scored items, with no confidence intervals, so only big gaps mean something.</li>
+        <li>Test 10 was too easy for both.</li>
+        <li>Tests 1 and 7 score hits; false alarms are shown but not subtracted.</li>
+        <li>The prompt header names "video_view" as an example tool, which is Codex's tool name.</li>
+        <li>Most MP4s carry a black video track a few seconds longer than the audio; the audio is the same as the MP3.</li>
+        <li>Some tests are easy to score on by guessing: answering every part at 0 s scores 80 % on test 8, and one fixed answer for every patch scores 57 % on test 4.</li>
+        <li>Test 1 is 6 of 6 hits against 3 of 6, which is not significant on its own (Fisher exact p &asymp; 0.18).</li>
+        <li>Three scoring rules were fixed after review, for both models:<ul>
+          <li>a rounding error on time tolerances (Neon's test 0 went from 62 to 65 %),</li>
+          <li>word matching in tests 4 and 6 (no score changed),</li>
+          <li>and test 9, where moving a bar one beat late leaves one beat of silence, so "dropout" at that time now counts (Astra went from 71 to 100 %, Neon from 57 to 67 %).</li></ul></li>
+        <li>The questions for tests 5 and 8 were first written while testing Astra.</li>
+        <li>Two Neon runs hit a tool error before listening and were rerun.</li>
+      </ul></dd>
     </dl>
   </section>
 
-  <p class="foot">Scripts, answer keys and all raw answers: <a id="repo-link" href="https://github.com/VukanCekic/ear-test-astra-vs-neon">the repo</a> · <a href="data.json">data.json</a> (everything on this page).</p>
+  <footer class="foot"><p>Scripts, answer keys and all raw answers: <a id="repo-link" href="https://github.com/VukanCekic/ear-test-astra-vs-neon">the repo</a> · <a href="data.json">data.json</a> (everything on this page).</p>
+    <p><a href="#top">Back to top</a></p></footer>
 </main>
 
 <script id="ear-data" type="application/json">{
@@ -203,6 +277,23 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/c0.mp3",
+     "name": "c0",
+     "what": "silence"
+    },
+    {
+     "file": "audio/c1.mp3",
+     "name": "c1",
+     "what": "a steady 440 Hz tone (A4)"
+    },
+    {
+     "file": "audio/c2.mp3",
+     "name": "c2",
+     "what": "5 beeps at irregular times"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -526,6 +617,13 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
      "false_alarms": 1
     }
    },
+   "clips": [
+    {
+     "file": "audio/t1.mp3",
+     "name": "t1",
+     "what": "drum loop: a kick 0.15 s late at 4.06 s, a snare 0.12 s early at 5.75 s"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -728,6 +826,13 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/t2.mp3",
+     "name": "t2",
+     "what": "pad from 0 s, bass 2.61 s, hats 5.22 s, lead 10.43 s, riser 13.04 to 18.26 s"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -1027,6 +1132,48 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
      "direction_right": 10
     }
    },
+   "clips": [
+    {
+     "file": "audio/p1o.mp3",
+     "name": "p1o",
+     "what": "original (pair p1)"
+    },
+    {
+     "file": "audio/p1m.mp3",
+     "name": "p1m",
+     "what": "changed (pair p1)"
+    },
+    {
+     "file": "audio/p2o.mp3",
+     "name": "p2o",
+     "what": "original (pair p2)"
+    },
+    {
+     "file": "audio/p2m.mp3",
+     "name": "p2m",
+     "what": "changed (pair p2)"
+    },
+    {
+     "file": "audio/p3o.mp3",
+     "name": "p3o",
+     "what": "original (pair p3)"
+    },
+    {
+     "file": "audio/p3m.mp3",
+     "name": "p3m",
+     "what": "changed (pair p3)"
+    },
+    {
+     "file": "audio/p4o.mp3",
+     "name": "p4o",
+     "what": "original (pair p4)"
+    },
+    {
+     "file": "audio/p4m.mp3",
+     "name": "p4m",
+     "what": "changed (pair p4)"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -1722,6 +1869,38 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s4_d1.mp3",
+     "name": "s4_d1",
+     "what": "wave saw, brightness bright, envelope sustained, unison thin, distortion clean, sub no"
+    },
+    {
+     "file": "audio/s4_d2.mp3",
+     "name": "s4_d2",
+     "what": "wave square, brightness dark, envelope pluck, unison thin, distortion clean, sub yes"
+    },
+    {
+     "file": "audio/s4_d3.mp3",
+     "name": "s4_d3",
+     "what": "wave saw, brightness bright, envelope pad, unison thick, distortion clean, sub no"
+    },
+    {
+     "file": "audio/s4_d4.mp3",
+     "name": "s4_d4",
+     "what": "wave triangle, brightness dark, envelope pluck, unison thin, distortion clean, sub no"
+    },
+    {
+     "file": "audio/s4_d5.mp3",
+     "name": "s4_d5",
+     "what": "wave saw, envelope sustained, unison thick, distortion driven, sub yes"
+    },
+    {
+     "file": "audio/s4_d6.mp3",
+     "name": "s4_d6",
+     "what": "wave square, brightness bright, envelope pad, unison thin, distortion driven, sub no"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -2204,6 +2383,48 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s5_M0.mp3",
+     "name": "s5_M0",
+     "what": "static: nothing moves"
+    },
+    {
+     "file": "audio/s5_M1.mp3",
+     "name": "s5_M1",
+     "what": "filter moves at 1.0 Hz"
+    },
+    {
+     "file": "audio/s5_M2.mp3",
+     "name": "s5_M2",
+     "what": "filter moves at 4.0 Hz"
+    },
+    {
+     "file": "audio/s5_M3.mp3",
+     "name": "s5_M3",
+     "what": "wavetable moves at 0.5 Hz"
+    },
+    {
+     "file": "audio/s5_M4.mp3",
+     "name": "s5_M4",
+     "what": "pitch moves at 5.0 Hz"
+    },
+    {
+     "file": "audio/s5_M5.mp3",
+     "name": "s5_M5",
+     "what": "loudness moves at 3.0 Hz"
+    },
+    {
+     "file": "audio/s5_M6.mp3",
+     "name": "s5_M6",
+     "what": "filter moves at per note Hz"
+    },
+    {
+     "file": "audio/s5_M7.mp3",
+     "name": "s5_M7",
+     "what": "wavetable, filter moves at [0.5, 3.0] Hz"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -2837,6 +3058,98 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s6_k1_ref.mp3",
+     "name": "s6_k1_ref",
+     "what": "reference (set k1, knob: filter cutoff)"
+    },
+    {
+     "file": "audio/s6_k1_near.mp3",
+     "name": "s6_k1_near",
+     "what": "near candidate (set k1, knob: filter cutoff)"
+    },
+    {
+     "file": "audio/s6_k1_far.mp3",
+     "name": "s6_k1_far",
+     "what": "far candidate (set k1, knob: filter cutoff)"
+    },
+    {
+     "file": "audio/s6_k2_ref.mp3",
+     "name": "s6_k2_ref",
+     "what": "reference (set k2, knob: resonance)"
+    },
+    {
+     "file": "audio/s6_k2_near.mp3",
+     "name": "s6_k2_near",
+     "what": "near candidate (set k2, knob: resonance)"
+    },
+    {
+     "file": "audio/s6_k2_far.mp3",
+     "name": "s6_k2_far",
+     "what": "far candidate (set k2, knob: resonance)"
+    },
+    {
+     "file": "audio/s6_k3_ref.mp3",
+     "name": "s6_k3_ref",
+     "what": "reference (set k3, knob: attack)"
+    },
+    {
+     "file": "audio/s6_k3_far.mp3",
+     "name": "s6_k3_far",
+     "what": "far candidate (set k3, knob: attack)"
+    },
+    {
+     "file": "audio/s6_k3_near.mp3",
+     "name": "s6_k3_near",
+     "what": "near candidate (set k3, knob: attack)"
+    },
+    {
+     "file": "audio/s6_k4_ref.mp3",
+     "name": "s6_k4_ref",
+     "what": "reference (set k4, knob: drive)"
+    },
+    {
+     "file": "audio/s6_k4_near.mp3",
+     "name": "s6_k4_near",
+     "what": "near candidate (set k4, knob: drive)"
+    },
+    {
+     "file": "audio/s6_k4_far.mp3",
+     "name": "s6_k4_far",
+     "what": "far candidate (set k4, knob: drive)"
+    },
+    {
+     "file": "audio/s6_k5_ref.mp3",
+     "name": "s6_k5_ref",
+     "what": "reference (set k5, knob: unison detune)"
+    },
+    {
+     "file": "audio/s6_k5_far.mp3",
+     "name": "s6_k5_far",
+     "what": "far candidate (set k5, knob: unison detune)"
+    },
+    {
+     "file": "audio/s6_k5_near.mp3",
+     "name": "s6_k5_near",
+     "what": "near candidate (set k5, knob: unison detune)"
+    },
+    {
+     "file": "audio/s6_k6_ref.mp3",
+     "name": "s6_k6_ref",
+     "what": "reference (set k6, knob: release)"
+    },
+    {
+     "file": "audio/s6_k6_near.mp3",
+     "name": "s6_k6_near",
+     "what": "near candidate (set k6, knob: release)"
+    },
+    {
+     "file": "audio/s6_k6_far.mp3",
+     "name": "s6_k6_far",
+     "what": "far candidate (set k6, knob: release)"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -3368,6 +3681,13 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
      "false_alarms": 8
     }
    },
+   "clips": [
+    {
+     "file": "audio/s7_reel.mp3",
+     "name": "s7_reel",
+     "what": "music bed with 25 logged sound effects"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -3852,6 +4172,7 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     "astra": {},
     "neon": {}
    },
+   "clips": [],
    "runs": {
     "astra": [
      {
@@ -4277,6 +4598,48 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s9_r1_ref.mp3",
+     "name": "s9_r1_ref",
+     "what": "reference render"
+    },
+    {
+     "file": "audio/s9_r1_new.mp3",
+     "name": "s9_r1_new",
+     "what": "new render: dropout / click at 4.22 s"
+    },
+    {
+     "file": "audio/s9_r2_ref.mp3",
+     "name": "s9_r2_ref",
+     "what": "reference render"
+    },
+    {
+     "file": "audio/s9_r2_new.mp3",
+     "name": "s9_r2_new",
+     "what": "new render: reverb tail cut short at 15.12 s"
+    },
+    {
+     "file": "audio/s9_r3_ref.mp3",
+     "name": "s9_r3_ref",
+     "what": "reference render"
+    },
+    {
+     "file": "audio/s9_r3_new.mp3",
+     "name": "s9_r3_new",
+     "what": "new render: clip a beat late (timing) at 1.88 s"
+    },
+    {
+     "file": "audio/s9_r4_ref.mp3",
+     "name": "s9_r4_ref",
+     "what": "reference render"
+    },
+    {
+     "file": "audio/s9_r4_new.mp3",
+     "name": "s9_r4_new",
+     "what": "new render: identical"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -4603,6 +4966,48 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     "astra": {},
     "neon": {}
    },
+   "clips": [
+    {
+     "file": "audio/s10_dry.mp3",
+     "name": "s10_dry",
+     "what": "dry phrase"
+    },
+    {
+     "file": "audio/s10_bitcrush.mp3",
+     "name": "s10_bitcrush",
+     "what": "through: bitcrush"
+    },
+    {
+     "file": "audio/s10_chorus.mp3",
+     "name": "s10_chorus",
+     "what": "through: chorus"
+    },
+    {
+     "file": "audio/s10_delay.mp3",
+     "name": "s10_delay",
+     "what": "through: delay"
+    },
+    {
+     "file": "audio/s10_none.mp3",
+     "name": "s10_none",
+     "what": "through: none"
+    },
+    {
+     "file": "audio/s10_reverb.mp3",
+     "name": "s10_reverb",
+     "what": "through: reverb"
+    },
+    {
+     "file": "audio/s10_tape.mp3",
+     "name": "s10_tape",
+     "what": "through: tape"
+    },
+    {
+     "file": "audio/s10_vinyl.mp3",
+     "name": "s10_vinyl",
+     "what": "through: vinyl"
+    }
+   ],
    "runs": {
     "astra": [
      {
@@ -4936,7 +5341,7 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     var a = s.percent.astra, n = s.percent.neon, ma = mean(a), mn = mean(n);
     var row = el("div", "row"); row.setAttribute("role", "group");
     var st = el("div", "stage"); var link = el("a", null, s.name.replace(/^\d+ /, "")); link.href = "#ev-" + s.id;
-    st.appendChild(el("span", "num", s.name.split(" ")[0] + "  ")); st.appendChild(link); row.appendChild(st);
+    st.appendChild(el("span", "num", s.name.split(" ")[0])); st.appendChild(link); row.appendChild(st);
     var ms = el("div", "meters");
     [["a", a, ma, "Astra"], ["n", n, mn, "Neon"]].forEach(function (x) {
       var mt = el("div", "meter " + x[0]); mt.setAttribute("role", "img");
@@ -4959,7 +5364,13 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     rows.appendChild(row);
   });
 
-  // takeaways, numbers from the data
+  // takeaways, numbers from the data; each sentence is one list item
+  function put(id, items) { var ul = document.getElementById(id);
+    items.forEach(function (it) { var li = el("li", it.cls || null);
+      it.parts.forEach(function (p) { if (typeof p === "string") li.appendChild(document.createTextNode(p)); else li.appendChild(el("span", p[0], p[1])); });
+      ul.appendChild(li); }); }
+  function A(id) { return ["va", m(id, "astra") + " %"]; }
+  function N(id) { return ["vn", m(id, "neon") + " %"]; }
   function sum(k, id, f) { return byId[id].runs[k].reduce(function (t, r) { return t + f(r); }, 0); }
   function prec(k) { var h = sum(k, "s7", function (r) { return r.points; }), fa = sum(k, "s7", function (r) { return (r.extra && r.extra.false_alarms) || 0; });
     return Math.round(100 * h / (h + fa)) + " %"; }
@@ -4969,9 +5380,11 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
     (r.answer && r.answer.pairs || []).forEach(function (p) { if ((L[keys[2 * (p.pair - 1)]] || "").indexOf("r3") > -1 && test(String(p.fault || "").toLowerCase())) n++; }); }); return n; }
   function lateAs(k) { return s9fault(k, function (f) { return f.indexOf("drop") > -1 || f.indexOf("click") > -1; }); }
   function lateTiming(k) { return s9fault(k, function (f) { return f.indexOf("timing") > -1 || f.indexOf("shift") > -1 || f.indexOf("late") > -1; }); }
-  document.getElementById("take-a").textContent =
-    "When parts come in: " + m("s2", "astra") + " % vs " + m("s2", "neon") + " % (Neon's entries landed on a round 0/4/8/12/16 s grid). Off-beat hits to 0.1 s: " +
-    m("s1", "astra") + " % vs " + m("s1", "neon") + " %, but that test has only 2 hits per run, so treat it as a hint. What moves in a synth and how fast: " + m("s5", "astra") + " % vs " + m("s5", "neon") + " % (a test first written while testing Astra).";
+  put("take-a", [
+    { parts: ["When parts come in: ", A("s2"), " vs ", N("s2"), " (Neon's entries landed on a round 0/4/8/12/16 s grid)."] },
+    { parts: ["Off-beat hits to 0.1 s: ", A("s1"), " vs ", N("s1"), ", but that test has only 2 hits per run, so treat it as a hint."] },
+    { parts: ["What moves in a synth and how fast: ", A("s5"), " vs ", N("s5"), " (a test first written while testing Astra)."] }
+  ]);
   // identical pairs (test 3 pair p4, test 9 pair r4): how often each model called them different
   function falseDiff(k) { var n = 0, tot = 0;
     [["s3", "p4", function (p) { return p.different === true; }], ["s9", "r4", function (p) { return p.same === false; }]].forEach(function (t) {
@@ -4986,39 +5399,58 @@ details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
       (r.answer && r.answer.pairs || []).forEach(function (p) { var src = L[keys[2 * (p.pair - 1)]] || "";
         if (src.indexOf("p4") < 0) { tot++; if (p.different === true) n++; } }); });
     return n + " of " + tot; }
-  document.getElementById("take-n").textContent =
-    "Spotting a change between two clips: " + m("s3", "astra") + " % vs " + m("s3", "neon") + " %. Picking the closer of two synth patches and the knob that differs: " +
-    m("s6", "astra") + " % vs " + m("s6", "neon") + " %. Checking a new render against a reference: Astra " + m("s9", "astra") + " %, Neon " + m("s9", "neon") +
-    " %. Neon rarely calls a false difference (" + fn[0] + " of " + fn[1] + " identical pairs; Astra " + fa[0] + " of " + fa[1] + "), but it also says \"same\" too often: it flagged " +
-    found("neon", 0) + " changed pairs as different when the original clip came first and only " + found("neon", 1) + " when the changed clip came first (Astra: " + found("astra", 0) + " and " + found("astra", 1) +
-    "; counting only \"different\", not whether the part and bar were right).";
-  document.getElementById("take-x").textContent =
-    "25 short effects over a music bed, found within 0.1 s: Astra " + m("s7", "astra") + " %, Neon " + m("s7", "neon") + " %. About half of what each one reported was not there (" +
-    prec("astra") + " and " + prec("neon") + " of reported effects were real; F1 " + f1("astra") + " vs " + f1("neon") + "). Treat any \"there's an effect at X s\" as something to check.";
+  put("take-n", [
+    { parts: ["Spotting a change between two clips: ", A("s3"), " vs ", N("s3"), "."] },
+    { parts: ["Picking the closer of two synth patches and the knob that differs: ", A("s6"), " vs ", N("s6"), "."] },
+    { parts: ["Checking a new render against a reference: Astra ", A("s9"), ", Neon ", N("s9"), "."] },
+    { cls: "order", parts: ["Neon rarely calls a false difference (" + fn[0] + " of " + fn[1] + " identical pairs; Astra " + fa[0] + " of " + fa[1] + "), but it also says \"same\" too often: it flagged " +
+      found("neon", 0) + " changed pairs as different when the original clip came first and only " + found("neon", 1) + " when the changed clip came first (Astra: " + found("astra", 0) + " and " + found("astra", 1) +
+      "; counting only \"different\", not whether the part and bar were right)."] }
+  ]);
+  put("take-x", [
+    { parts: ["25 short effects over a music bed, found within 0.1 s: Astra ", A("s7"), ", Neon ", N("s7"), "."] },
+    { parts: ["About half of what each one reported was not there (" + prec("astra") + " and " + prec("neon") + " of reported effects were real; F1 " + f1("astra") + " vs " + f1("neon") + ")."] },
+    { parts: ["Treat any \"there's an effect at X s\" as something to check."] }
+  ]);
 
   // evidence cards
+  var COLS = { s3: "c2", s9: "c2", s6: "c3" };
   var ev = document.getElementById("ev");
   S.forEach(function (s) {
     var d = el("details", "ev"); d.id = "ev-" + s.id;
     var sm = el("summary"); sm.appendChild(el("span", "t", s.name));
-    var sc = el("span", "sc"); var a1 = el("span", null, "A " + Math.round(mean(s.percent.astra)) + " %"); a1.style.color = "var(--astra)";
-    var n1 = el("span", null, "N " + Math.round(mean(s.percent.neon)) + " %"); n1.style.color = "var(--neon)";
-    sc.appendChild(a1); sc.appendChild(document.createTextNode("  ")); sc.appendChild(n1); sm.appendChild(sc); d.appendChild(sm);
+    var sc = el("span", "sc");
+    sc.appendChild(el("span", "va", "Astra " + Math.round(mean(s.percent.astra)) + " %"));
+    sc.appendChild(el("span", "vn", "Neon " + Math.round(mean(s.percent.neon)) + " %"));
+    if (s.clips && s.clips.length) sc.appendChild(el("span", "cl", s.clips.length + (s.clips.length === 1 ? " clip" : " clips")));
+    sm.appendChild(sc); d.appendChild(sm);
     var b = el("div", "evb");
-    b.appendChild(el("h3", null, "Prompt (both models)")); b.appendChild(el("pre", null, s.prompt));
-    b.appendChild(el("h3", null, "Right answer")); b.appendChild(el("pre", null, s.truth));
+    if (s.clips && s.clips.length) {
+      b.appendChild(el("h3", null, "Listen (the clips both models got)"));
+      var ul = el("ul", "clips " + (s.clips.length === 1 ? "c1" : (COLS[s.id] || "")));
+      s.clips.forEach(function (c) { var li = el("li", "clip"); li.appendChild(el("span", "clip-what", c.what));
+        var au = document.createElement("audio"); au.controls = true; au.preload = "none"; au.src = c.file; au.setAttribute("aria-label", c.what);
+        li.appendChild(au); ul.appendChild(li); });
+      b.appendChild(ul);
+    } else if (s.id === "s8") { b.appendChild(el("p", "note", "Audio not shared: this test uses an excerpt of a released song.")); }
+    var pt = el("div", "pt");
+    var p1 = el("div"); p1.appendChild(el("h3", null, "Prompt (both models)")); p1.appendChild(el("pre", null, s.prompt)); pt.appendChild(p1);
+    var p2 = el("div"); p2.appendChild(el("h3", null, "Right answer")); p2.appendChild(el("pre", null, s.truth)); pt.appendChild(p2);
+    b.appendChild(pt);
     b.appendChild(el("h3", null, "Scoring")); b.appendChild(el("p", null, s.scoring));
     b.appendChild(el("h3", null, "Every run"));
     var g = el("div", "runs");
     ["astra", "neon"].forEach(function (k) {
+      var col = el("div", "runcol");
       s.runs[k].forEach(function (r) {
         var c = el("div", "run " + (k === "astra" ? "a" : "n"));
         c.appendChild(el("h4", null, (k === "astra" ? "Astra" : "Neon") + " · run " + r.rep + (s.id === "s3" || s.id === "s6" ? " · part " + (r.order + 1) : "") +
           " · " + r.points + " / " + r.max + " points · " + Math.round(r.seconds) + " s"));
         c.appendChild(el("pre", null, "clips: " + JSON.stringify(r.labels) + "\n\nanswer: " + JSON.stringify(r.answer, null, 1)));
         c.appendChild(el("p", "tools", "tools used: " + (r.tools.join(", ") || "none recorded")));
-        g.appendChild(c);
+        col.appendChild(c);
       });
+      g.appendChild(col);
     });
     b.appendChild(g); d.appendChild(b); ev.appendChild(d);
   });
