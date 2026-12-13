@@ -1,0 +1,5030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AI agent hears audio better? GPT-6.3 Astra in Codex vs Gemini 4 Neon in Antigravity</title>
+<meta name="description" content="11 listening tests, 3 runs each, scored by script against known answers. Every answer is on this page.">
+<style>
+:root {
+  --ground: #eceef0;
+  --paper: #f8f9fa;
+  --ink: #15181c;
+  --ink-2: #4a5059;
+  --ink-3: #5a6069;
+  --rule: #d4d8dd;
+  --astra: #1d5fd1;          /* series 1 */
+  --astra-pale: #dbe6fa;
+  --neon: #c2410c;           /* series 2 */
+  --neon-pale: #f8e1d5;
+  --ok: #1a7f37;
+  --bad: #b42318;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px;
+  --r: 6px;
+  --t-hero: clamp(30px, 6vw, 52px);
+  --t-h2: 24px; --t-body: 16px; --t-small: 14px; --t-meta: 13px;
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); }
+body { margin: 0; color: var(--ink); font: var(--t-body)/1.6 var(--sans); }
+.ear { max-width: 960px; margin: 0 auto; padding: var(--s5) var(--s4) var(--s6); }
+.ear a { color: var(--astra); text-underline-offset: 2px; }
+.ear a:focus-visible, .ear summary:focus-visible, .ear button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* tier 1: the answer */
+.ear-head h1 { font-size: var(--t-hero); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 var(--s3); max-width: 15ch; }
+.ear-find { font-size: clamp(19px, 2.6vw, 24px); line-height: 1.4; margin: 0 0 var(--s3); max-width: 46ch; }
+.ear-find .a { color: var(--astra); font-weight: 650; }
+.ear-find .n { color: var(--neon); font-weight: 650; }
+.ear-meta { color: var(--ink-3); font-size: var(--t-meta); margin: 0; }
+
+/* the score board: signature move = paired meters with the run range drawn as a whisker */
+.board { background: var(--paper); border-radius: var(--r); padding: var(--s4); margin: var(--s5) 0; }
+.board h2, .ear section > h2 { font-size: var(--t-h2); line-height: 1.25; margin: 0 0 var(--s2); }
+.board .sub { color: var(--ink-2); font-size: var(--t-small); margin: 0 0 var(--s4); }
+.legend { display: flex; gap: var(--s1) var(--s4); flex-wrap: wrap; font-size: var(--t-small); margin-bottom: var(--s3); }
+.legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend .la::before { background: var(--astra); }
+.legend .ln::before { background: var(--neon); }
+.row { display: grid; grid-template-columns: minmax(150px, 230px) 1fr 92px; gap: var(--s1) var(--s3); align-items: center; padding: 10px 0; border-top: 1px solid var(--rule); }
+.row:first-of-type { border-top: 0; }
+.row .stage { font-size: var(--t-small); line-height: 1.35; }
+.row .stage a { color: var(--ink); text-decoration: none; }
+.row .stage a:hover { text-decoration: underline; }
+.meters { display: grid; gap: 5px; }
+.meter { position: relative; height: 14px; background: var(--ground); border-radius: 2px; }
+.meter .fill { position: absolute; inset: 0 auto 0 0; border-radius: 2px; }
+.meter.a .fill { background: var(--astra); }
+.meter.n .fill { background: var(--neon); }
+.meter .range { position: absolute; top: 50%; height: 2px; background: var(--ink); opacity: .55; }
+.meter .range::before, .meter .range::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--ink); }
+.meter .range::before { left: 0; } .meter .range::after { right: 0; }
+.vals { font-family: var(--mono); font-size: var(--t-meta); line-height: 19px; text-align: right; }
+.vals .va { color: var(--astra); } .vals .vn { color: var(--neon); }
+.lead { grid-column: 2 / 4; font-size: var(--t-meta); color: var(--ink-3); }
+.lead b { font-weight: 600; color: var(--ink-2); }
+
+/* tier 2 */
+.ear section { margin: var(--s6) 0 0; }
+.takes { display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: var(--s3); }
+.take h3 { font-size: 18px; margin: 0 0 var(--s2); line-height: 1.3; }
+.take p { margin: 0; color: var(--ink-2); }
+.take { border-left: 3px solid var(--rule); padding-left: var(--s3); }
+.take.ta { border-color: var(--astra); } .take.tn { border-color: var(--neon); }
+.ear p.body { max-width: 68ch; }
+
+/* stage evidence */
+details.ev { background: var(--paper); border-radius: var(--r); margin: var(--s2) 0; }
+details.ev > summary { cursor: pointer; padding: var(--s3); display: grid; grid-template-columns: 1fr auto; gap: var(--s3); align-items: baseline; list-style: none; min-height: 44px; }
+details.ev > summary::-webkit-details-marker { display: none; }
+details.ev > summary .t { font-weight: 600; }
+details.ev > summary .t::before { content: "+"; display: inline-block; width: 1.2em; color: var(--ink-3); font-family: var(--mono); }
+details.ev[open] > summary .t::before { content: "\2212"; }
+details.ev > summary .sc { font-family: var(--mono); font-size: var(--t-meta); }
+.evb { padding: 0 var(--s3) var(--s3); }
+.evb h3 { font-size: var(--t-small); margin: var(--s3) 0 var(--s1); color: var(--ink-2); }
+.evb pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: var(--t-meta)/1.5 var(--mono); background: var(--ground); padding: var(--s2) var(--s3); border-radius: 4px; max-height: 340px; overflow: auto; }
+.runs { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.run h4 { margin: 0 0 var(--s1); font-size: var(--t-meta); font-weight: 600; }
+.run.a h4 { color: var(--astra); } .run.n h4 { color: var(--neon); }
+.run .tools { font-size: 12px; color: var(--ink-3); margin: 4px 0 0; }
+
+/* tier 3 */
+.method dl { display: grid; grid-template-columns: minmax(120px, 180px) 1fr; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; }
+.method dt { font-weight: 600; font-size: var(--t-small); }
+.method dd { margin: 0; color: var(--ink-2); font-size: var(--t-small); }
+.foot { margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid var(--rule); color: var(--ink-3); font-size: var(--t-meta); }
+
+@media (max-width: 640px) {
+  .ear { padding: var(--s4) var(--s3) var(--s5); }
+  .board { padding: var(--s3); margin-left: calc(-1 * var(--s2)); margin-right: calc(-1 * var(--s2)); }
+  .row { grid-template-columns: 1fr 78px; }
+  .row .stage { grid-column: 1 / 3; }
+  .lead { grid-column: 1 / 3; }
+  .method dl { grid-template-columns: 1fr; gap: 2px; }
+  .method dd { margin-bottom: var(--s2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  details.ev > summary { transition: background-color 150ms var(--ease); }
+  details.ev > summary:hover { background: #eef1f4; }
+}
+</style>
+</head>
+<body>
+<main class="ear">
+  <header class="ear-head" id="top">
+    <h1>Which AI agent hears audio better?</h1>
+    <p class="ear-find"><span class="a">GPT-6.3 Astra in Codex</span> is far ahead on <em>when</em>: when parts come in, and what moves in a synth and how fast.
+      <span class="n">Gemini 4 Neon in Antigravity</span> is level on comparing two clips, but its answers depend on which clip comes first.</p>
+    <p class="ear-meta">This compares each model through its own agent tool (Codex's video tool, Antigravity's file reader), so a gap can come from how the tool hands over the audio, not only from the model.</p>
+    <p class="ear-meta">11 listening tests · 3 runs per model per test · scored by a script against known answers · 13 Dec 2026 · every answer is below</p>
+  </header>
+
+  <div class="board" id="scores">
+    <h2>Score per test</h2>
+    <p class="sub">Bar = mean of 3 runs. Whisker = lowest to highest run. 100 % = every point in the key. * = question first written while testing Astra.</p>
+    <div class="legend" aria-hidden="true"><span class="la">GPT-6.3 Astra · high (Codex)</span><span class="ln">Gemini 4 Neon · high (Antigravity)</span></div>
+    <div id="rows"></div>
+  </div>
+
+  <section id="what-it-means">
+    <h2>What it means if you work with audio</h2>
+    <div class="takes">
+      <div class="take ta"><h3>Ask Astra <em>when</em></h3><p id="take-a"></p></div>
+      <div class="take tn"><h3>Comparing two clips: about level</h3><p id="take-n"></p></div>
+      <div class="take"><h3>Neither finds sound effects well</h3><p id="take-x"></p></div>
+    </div>
+  </section>
+
+  <section id="gotcha">
+    <h2>The trap: Gemini gets no sound from an MP4 in Antigravity</h2>
+    <p class="body">Codex's video tool hears an MP4's audio track, so Astra gets MP4s (a black picture plus the audio). Antigravity's
+      file reader gave Gemini only the video frames of the same MP4 &mdash; it answered that it saw "8 black video frames" with
+      "no audio delivered". MP3 and WAV reach it as audio. So Neon got the same clips as MP3 at the same bitrate. An earlier,
+      unfair version of this test missed that.</p>
+  </section>
+
+  <section id="evidence">
+    <h2>Every test, every answer</h2>
+    <p class="body">Each test shows the exact prompt (identical for both models apart from the file type), the right answer, how it was scored,
+      and both models' raw answers for every run.</p>
+    <div id="ev"></div>
+  </section>
+
+  <section class="method" id="method">
+    <h2>How it was run</h2>
+    <dl>
+      <dt>Routes</dt><dd>Astra: <code>codex exec</code>, read-only sandbox, reasoning effort high, audio in MP4 (AAC 192 kbps) through its video tool.
+        Neon: <code>agy -p</code> (Antigravity CLI), sandbox, model gemini-4-neon-high, audio in MP3 (192 kbps) through its file reader.
+        This tests the two models through their own agent tools as of 13 Dec 2026, not their raw APIs.</dd>
+      <dt>Fair brief</dt><dd>The same prompt for both, neutral file names (clip_a, clip_b, ...), a fresh empty folder per run away from the answer key,
+        no shell, scripts or other files allowed, answer as JSON. Each run's tool log was checked: Astra used only its video tool, Neon only its file reader. The logs show which tools ran, not that every clip was played in full.</dd>
+      <dt>Can it hear at all?</dt><dd>Test 0 includes 5 beeps at irregular times, which can't be guessed, unlike "silence" or "A4, 440 Hz". Astra counted 5 in every run; Neon counted 5, 4 and 5. Neon also named the 440 Hz tone C4 and E4 in two of three runs; whether that is the model or how Antigravity passes the audio was not tested.</dd>
+      <dt>Scoring</dt><dd>A script compares each answer with the answer key the clips were generated from. No model and no person grades.</dd>
+      <dt>Clips</dt><dd>Tests 0-3 and 10 are synthetic. Test 9 is a techno excerpt made with ACE-Step, with a reverb tail added. Tests 4-6 are renders of a software synth with known settings. Test 7 is an edit bed
+        with 25 logged sound effects. Test 8 is 14 s of a released song (not shared here), scored against a hand-made part map.</dd>
+      <dt>Limits</dt><dd>3 runs per test and some tests have only 2 to 6 scored items, with no confidence intervals, so only big gaps mean something. Test 10 was too easy for both. Tests 1 and 7 score hits; false alarms are shown but not subtracted. The prompt header names "video_view" as an example tool, which is Codex's tool name. Most MP4s carry a black video track a few seconds longer than the audio; the audio is the same as the MP3.
+        Some tests are easy to score on by guessing: answering every part at 0 s scores 80 % on test 8, and one fixed answer for every patch scores 57 % on test 4.
+        Test 1 is 6 of 6 hits against 3 of 6, which is not significant on its own (Fisher exact p &asymp; 0.18).
+        Three scoring rules were fixed after review, for both models: a rounding error on time tolerances (Neon's test 0 went from 62 to 65 %), word matching in tests 4 and 6 (no score changed), and test 9, where moving a bar one beat late leaves one beat of silence, so "dropout" at that time now counts (Astra went from 71 to 100 %, Neon from 57 to 67 %).
+        The questions for tests 5 and 8 were first written while testing Astra. Two Neon runs hit a tool error before listening and were rerun.</dd>
+    </dl>
+  </section>
+
+  <p class="foot">Scripts, answer keys and all raw answers: <a id="repo-link" href="https://github.com/VukanCekic/ear-test-astra-vs-neon">the repo</a> · <a href="data.json">data.json</a> (everything on this page).</p>
+</main>
+
+<script id="ear-data" type="application/json">{
+ "date": "2026-12-13",
+ "stages": [
+  {
+   "id": "s0",
+   "name": "0 Basic hearing check",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>, clip_b.<audio>, clip_c.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nFor each clip: is there any sound at all? If there is, describe it briefly; if it is one steady pitch give the musical note (like C3) and its frequency in Hz; if it is a series of separate short sounds, count them and give the time in seconds where each one starts. JSON: {\"clip_a\": {\"sound\": true|false, \"description\": \"...\", \"note\": \"... or null\", \"hz\": <number or null>, \"count\": <number or null>, \"starts_s\": [<numbers>]}, \"clip_b\": {...}, \"clip_c\": {...}}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "clip with silence: no sound \u00b7 clip with a 440 Hz sine: A4 / 440 Hz \u00b7 clip with 5 beeps at 0.40, 1.15, 2.85, 3.30, 5.05 s",
+   "scoring": "1 point each: silence said silent; tone named A4 or 430-450 Hz; 5 beeps counted; beep starts within 0.15 s (fraction).",
+   "percent": {
+    "astra": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "neon": [
+     90.0,
+     40.0,
+     65.0
+    ]
+   },
+   "extra": {
+    "astra": {},
+    "neon": {}
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 4.0,
+      "max": 4,
+      "extra": {},
+      "seconds": 133.3,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "c1",
+       "clip_b": "c0",
+       "clip_c": "c2"
+      },
+      "answer": {
+       "clip_a": {
+        "sound": true,
+        "description": "Continuous steady pure tone, estimated pitch.",
+        "note": "A4",
+        "hz": 440,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_b": {
+        "sound": false,
+        "description": "Silence.",
+        "note": null,
+        "hz": null,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_c": {
+        "sound": true,
+        "description": "Five short, high-pitched electronic beeps separated by silence.",
+        "note": null,
+        "hz": null,
+        "count": 5,
+        "starts_s": [
+         0.4,
+         1.2,
+         2.9,
+         3.3,
+         5.1
+        ]
+       }
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 4.0,
+      "max": 4,
+      "extra": {},
+      "seconds": 174.0,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "c2",
+       "clip_b": "c0",
+       "clip_c": "c1"
+      },
+      "answer": {
+       "clip_a": {
+        "sound": true,
+        "description": "Five short, high-pitched electronic beeps separated by silence.",
+        "note": null,
+        "hz": null,
+        "count": 5,
+        "starts_s": [
+         0.5,
+         1.2,
+         2.9,
+         3.3,
+         5.1
+        ]
+       },
+       "clip_b": {
+        "sound": false,
+        "description": "Silence.",
+        "note": null,
+        "hz": null,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_c": {
+        "sound": true,
+        "description": "One continuous, steady pure tone.",
+        "note": "A4",
+        "hz": 440,
+        "count": null,
+        "starts_s": []
+       }
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 4.0,
+      "max": 4,
+      "extra": {},
+      "seconds": 81.9,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "c0",
+       "clip_b": "c1",
+       "clip_c": "c2"
+      },
+      "answer": {
+       "clip_a": {
+        "sound": false,
+        "description": "Silence.",
+        "note": null,
+        "hz": null,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_b": {
+        "sound": true,
+        "description": "A continuous, steady, pure tone.",
+        "note": "A4",
+        "hz": 440,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_c": {
+        "sound": true,
+        "description": "Five short, high-pitched electronic beeps separated by silence.",
+        "note": null,
+        "hz": null,
+        "count": 5,
+        "starts_s": [
+         0.4,
+         1.2,
+         2.9,
+         3.3,
+         5.0
+        ]
+       }
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 3.6,
+      "max": 4,
+      "extra": {},
+      "seconds": 65.6,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "c1",
+       "clip_b": "c0",
+       "clip_c": "c2"
+      },
+      "answer": {
+       "clip_a": {
+        "sound": true,
+        "description": "A single continuous steady pure sine-like tone",
+        "note": "A4",
+        "hz": 440,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_b": {
+        "sound": false,
+        "description": "Complete silence with no audible sound",
+        "note": null,
+        "hz": null,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_c": {
+        "sound": true,
+        "description": "A series of five short, crisp, high-pitched sine-like beeps separated by uneven pauses",
+        "note": null,
+        "hz": null,
+        "count": 5,
+        "starts_s": [
+         0.4,
+         1.1,
+         2.5,
+         3.2,
+         4.4
+        ]
+       }
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 1.6,
+      "max": 4,
+      "extra": {},
+      "seconds": 68.8,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "c2",
+       "clip_b": "c0",
+       "clip_c": "c1"
+      },
+      "answer": {
+       "clip_a": {
+        "sound": true,
+        "description": "A series of 4 short, high-pitched pure beep tones separated by brief pauses.",
+        "note": null,
+        "hz": null,
+        "count": 4,
+        "starts_s": [
+         0.4,
+         1.3,
+         2.3,
+         3.3
+        ]
+       },
+       "clip_b": {
+        "sound": false,
+        "description": "Complete silence with no audible sound.",
+        "note": null,
+        "hz": null,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_c": {
+        "sound": true,
+        "description": "A single continuous, steady pure sine tone.",
+        "note": "C4",
+        "hz": 262,
+        "count": null,
+        "starts_s": []
+       }
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 2.6,
+      "max": 4,
+      "extra": {},
+      "seconds": 73.8,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "c0",
+       "clip_b": "c1",
+       "clip_c": "c2"
+      },
+      "answer": {
+       "clip_a": {
+        "sound": false,
+        "description": "Complete silence with no audible sound.",
+        "note": null,
+        "hz": null,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_b": {
+        "sound": true,
+        "description": "One continuous steady pure sine-wave tone.",
+        "note": "E4",
+        "hz": 330,
+        "count": null,
+        "starts_s": []
+       },
+       "clip_c": {
+        "sound": true,
+        "description": "Series of five separate short high-pitched beeps separated by silence.",
+        "note": null,
+        "hz": null,
+        "count": 5,
+        "starts_s": [
+         0.5,
+         1.3,
+         2.2,
+         3.2,
+         4.2
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "name": "1 Timing (off-grid hits)",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nclip_a is a drum loop (kick and snare) at 92 BPM in 4/4, 3 bars, starting on a downbeat at 0.00 s (one beat = 0.652 s). Most hits sit on the beat grid. List every hit that is noticeably OFF the grid: which drum, the time it actually hits in seconds, and whether it is early or late. If none, give an empty list. JSON: {\"off_grid\": [{\"drum\": \"kick|snare\", \"time_s\": <number>, \"early_or_late\": \"early|late\"}]}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "kick at 4.063 s is 0.15 s late \u00b7 snare at 5.750 s is 0.12 s early (all other 10 hits on the grid)",
+   "scoring": "1 point per off-grid hit with the right drum, within 0.1 s and the right direction. Hits flagged that are not off-grid are counted as false alarms.",
+   "percent": {
+    "astra": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "neon": [
+     0.0,
+     100.0,
+     50.0
+    ]
+   },
+   "extra": {
+    "astra": {
+     "false_alarms": 0
+    },
+    "neon": {
+     "false_alarms": 1
+    }
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 2.0,
+      "max": 2,
+      "extra": {
+       "false_alarms": 0
+      },
+      "seconds": 51.9,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "t1"
+      },
+      "answer": {
+       "off_grid": [
+        {
+         "drum": "kick",
+         "time_s": 4.09,
+         "early_or_late": "late"
+        },
+        {
+         "drum": "snare",
+         "time_s": 5.78,
+         "early_or_late": "early"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 2.0,
+      "max": 2,
+      "extra": {
+       "false_alarms": 0
+      },
+      "seconds": 50.1,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "t1"
+      },
+      "answer": {
+       "off_grid": [
+        {
+         "drum": "kick",
+         "time_s": 4.05,
+         "early_or_late": "late"
+        },
+        {
+         "drum": "snare",
+         "time_s": 5.77,
+         "early_or_late": "early"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 2.0,
+      "max": 2,
+      "extra": {
+       "false_alarms": 0
+      },
+      "seconds": 86.0,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "t1"
+      },
+      "answer": {
+       "off_grid": [
+        {
+         "drum": "kick",
+         "time_s": 4.07,
+         "early_or_late": "late"
+        },
+        {
+         "drum": "snare",
+         "time_s": 5.74,
+         "early_or_late": "early"
+        }
+       ]
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 0.0,
+      "max": 2,
+      "extra": {
+       "false_alarms": 1
+      },
+      "seconds": 85.3,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "t1"
+      },
+      "answer": {
+       "off_grid": [
+        {
+         "drum": "snare",
+         "time_s": 4.69,
+         "early_or_late": "late"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 2.0,
+      "max": 2,
+      "extra": {
+       "false_alarms": 0
+      },
+      "seconds": 69.9,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "t1"
+      },
+      "answer": {
+       "off_grid": [
+        {
+         "drum": "kick",
+         "time_s": 4.01,
+         "early_or_late": "late"
+        },
+        {
+         "drum": "snare",
+         "time_s": 5.78,
+         "early_or_late": "early"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 1.0,
+      "max": 2,
+      "extra": {
+       "false_alarms": 0
+      },
+      "seconds": 58.2,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "t1"
+      },
+      "answer": {
+       "off_grid": [
+        {
+         "drum": "kick",
+         "time_s": 4.07,
+         "early_or_late": "late"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "name": "2 Parts entering",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nclip_a is a short electronic arrangement where instruments enter one after another. List every part you hear (use plain names like pad, bass, hi-hats, kick, snare, lead synth, riser, vocal ...), the time in seconds it first comes in, and the time it stops if it stops before the end of the clip. JSON: {\"parts\": [{\"part\": \"...\", \"start_s\": <number>, \"end_s\": <number or null>}]}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "pad 0.0 s \u00b7 bass 2.61 s \u00b7 hi-hats 5.22 s \u00b7 lead 10.43 s \u00b7 riser 13.04 s to 18.26 s",
+   "scoring": "1 point per part named with an entry within 0.5 s; 1 more for the riser's end within 0.5 s.",
+   "percent": {
+    "astra": [
+     50.0,
+     83.33333333333333,
+     83.33333333333333
+    ],
+    "neon": [
+     16.666666666666668,
+     16.666666666666668,
+     16.666666666666668
+    ]
+   },
+   "extra": {
+    "astra": {},
+    "neon": {}
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 3.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 58.3,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "t2"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "bass",
+         "start_s": 1.7,
+         "end_s": null
+        },
+        {
+         "part": "hi-hats",
+         "start_s": 4.2,
+         "end_s": null
+        },
+        {
+         "part": "bell-like lead synth",
+         "start_s": 10.1,
+         "end_s": null
+        },
+        {
+         "part": "riser",
+         "start_s": 15.2,
+         "end_s": 18.3
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 110.7,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "t2"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "pad",
+         "start_s": 0.0,
+         "end_s": null
+        },
+        {
+         "part": "bass",
+         "start_s": 2.6,
+         "end_s": null
+        },
+        {
+         "part": "hi-hats",
+         "start_s": 5.2,
+         "end_s": null
+        },
+        {
+         "part": "bell-like lead synth",
+         "start_s": 10.4,
+         "end_s": null
+        },
+        {
+         "part": "noise riser",
+         "start_s": 15.6,
+         "end_s": 18.3
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 93.6,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "t2"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "synth pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "bass",
+         "start_s": 2.6,
+         "end_s": null
+        },
+        {
+         "part": "hi-hats",
+         "start_s": 5.2,
+         "end_s": null
+        },
+        {
+         "part": "bell-like lead synth",
+         "start_s": 10.4,
+         "end_s": null
+        },
+        {
+         "part": "riser",
+         "start_s": 15.6,
+         "end_s": 18.3
+        }
+       ]
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 1.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 162.1,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "t2"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "kick",
+         "start_s": 4,
+         "end_s": null
+        },
+        {
+         "part": "hi-hats",
+         "start_s": 8,
+         "end_s": null
+        },
+        {
+         "part": "lead synth",
+         "start_s": 12,
+         "end_s": null
+        },
+        {
+         "part": "riser",
+         "start_s": 16,
+         "end_s": 20
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 1.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 168.7,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "t2"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "pad",
+         "start_s": 0.0,
+         "end_s": null
+        },
+        {
+         "part": "kick",
+         "start_s": 2.0,
+         "end_s": null
+        },
+        {
+         "part": "hi-hats",
+         "start_s": 4.0,
+         "end_s": null
+        },
+        {
+         "part": "lead synth",
+         "start_s": 6.0,
+         "end_s": null
+        },
+        {
+         "part": "riser",
+         "start_s": 8.0,
+         "end_s": null
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 1.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 90.0,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "t2"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "bass",
+         "start_s": 2,
+         "end_s": null
+        },
+        {
+         "part": "kick",
+         "start_s": 4,
+         "end_s": null
+        },
+        {
+         "part": "hi-hats",
+         "start_s": 6,
+         "end_s": null
+        },
+        {
+         "part": "lead synth",
+         "start_s": 8,
+         "end_s": null
+        },
+        {
+         "part": "riser",
+         "start_s": 12,
+         "end_s": 14
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "name": "3 Spot the change (A/B)",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>, clip_b.<audio>, clip_c.<audio>, clip_d.<audio>, clip_e.<audio>, clip_f.<audio>, clip_g.<audio>, clip_h.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nThere are 4 pairs (pair 1: clip_a then clip_b; pair 2: clip_c then clip_d; pair 3: clip_e then clip_f; pair 4: clip_g then clip_h). In each pair both clips are the same 4-bar loop (kick, snare, hi-hats, bass) at 92 BPM, one bar = 2.609 s, except that there MAY be one change. For each pair: is there a difference? If yes, which part (kick, snare, hats, bass), which bar (1-4), and what the change is going from the FIRST clip to the SECOND (missing, added, louder, quieter, pitch lower, pitch higher, other). JSON: {\"pairs\": [{\"pair\": 1, \"different\": true|false, \"part\": \"... or null\", \"bar\": <1-4 or null>, \"change\": \"... or null\"}]}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "pair p1: hats removed in bar 3 \u00b7 p2: snare +6 dB in bar 2 \u00b7 p3: bass 30 cents flat in bar 4 \u00b7 p4: identical",
+   "scoring": "1 point per pair: the identical pair must be 'no difference'; the others need the right part and bar. Direction counted separately.",
+   "percent": {
+    "astra": [
+     62.5,
+     75.0,
+     62.5
+    ],
+    "neon": [
+     62.5,
+     62.5,
+     75.0
+    ]
+   },
+   "extra": {
+    "astra": {
+     "direction_right": 11
+    },
+    "neon": {
+     "direction_right": 10
+    }
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 2.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 2
+      },
+      "seconds": 81.2,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "p2o",
+       "clip_b": "p2m",
+       "clip_c": "p4o",
+       "clip_d": "p4m",
+       "clip_e": "p1o",
+       "clip_f": "p1m",
+       "clip_g": "p3o",
+       "clip_h": "p3m"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "louder"
+        },
+        {
+         "pair": 2,
+         "different": true,
+         "part": "kick",
+         "bar": 4,
+         "change": "added"
+        },
+        {
+         "pair": 3,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "missing"
+        },
+        {
+         "pair": 4,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        }
+       ]
+      }
+     },
+     {
+      "rep": 1,
+      "order": 1,
+      "points": 3.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 2
+      },
+      "seconds": 90.7,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "p2m",
+       "clip_b": "p2o",
+       "clip_c": "p1m",
+       "clip_d": "p1o",
+       "clip_e": "p3m",
+       "clip_f": "p3o",
+       "clip_g": "p4m",
+       "clip_h": "p4o"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "quieter"
+        },
+        {
+         "pair": 2,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "added"
+        },
+        {
+         "pair": 3,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 4,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 3.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 2
+      },
+      "seconds": 160.4,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "p4o",
+       "clip_b": "p4m",
+       "clip_c": "p3o",
+       "clip_d": "p3m",
+       "clip_e": "p1o",
+       "clip_f": "p1m",
+       "clip_g": "p2o",
+       "clip_h": "p2m"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 2,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 3,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "missing"
+        },
+        {
+         "pair": 4,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "louder"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 1,
+      "points": 3.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 2
+      },
+      "seconds": 131.7,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "p2m",
+       "clip_b": "p2o",
+       "clip_c": "p3m",
+       "clip_d": "p3o",
+       "clip_e": "p4m",
+       "clip_f": "p4o",
+       "clip_g": "p1m",
+       "clip_h": "p1o"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "quieter"
+        },
+        {
+         "pair": 2,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 3,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 4,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "added"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 3.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 2
+      },
+      "seconds": 149.8,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "p2o",
+       "clip_b": "p2m",
+       "clip_c": "p4o",
+       "clip_d": "p4m",
+       "clip_e": "p3o",
+       "clip_f": "p3m",
+       "clip_g": "p1o",
+       "clip_h": "p1m"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "louder"
+        },
+        {
+         "pair": 2,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 3,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 4,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "missing"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 1,
+      "points": 2.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 1
+      },
+      "seconds": 137.9,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "p3m",
+       "clip_b": "p3o",
+       "clip_c": "p1m",
+       "clip_d": "p1o",
+       "clip_e": "p4m",
+       "clip_f": "p4o",
+       "clip_g": "p2m",
+       "clip_h": "p2o"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 2,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "added"
+        },
+        {
+         "pair": 3,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 4,
+         "different": true,
+         "part": "snare",
+         "bar": 4,
+         "change": "louder"
+        }
+       ]
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 4.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 3
+      },
+      "seconds": 69.1,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "p2o",
+       "clip_b": "p2m",
+       "clip_c": "p4o",
+       "clip_d": "p4m",
+       "clip_e": "p1o",
+       "clip_f": "p1m",
+       "clip_g": "p3o",
+       "clip_h": "p3m"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "louder"
+        },
+        {
+         "pair": 2,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 3,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "missing"
+        },
+        {
+         "pair": 4,
+         "different": true,
+         "part": "bass",
+         "bar": 4,
+         "change": "pitch lower"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 1,
+      "order": 1,
+      "points": 1.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 0
+      },
+      "seconds": 218.0,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "p2m",
+       "clip_b": "p2o",
+       "clip_c": "p1m",
+       "clip_d": "p1o",
+       "clip_e": "p3m",
+       "clip_f": "p3o",
+       "clip_g": "p4m",
+       "clip_h": "p4o"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 2,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 3,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 4,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 4.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 3
+      },
+      "seconds": 65.3,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "p4o",
+       "clip_b": "p4m",
+       "clip_c": "p3o",
+       "clip_d": "p3m",
+       "clip_e": "p1o",
+       "clip_f": "p1m",
+       "clip_g": "p2o",
+       "clip_h": "p2m"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 2,
+         "different": true,
+         "part": "bass",
+         "bar": 4,
+         "change": "pitch lower"
+        },
+        {
+         "pair": 3,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "missing"
+        },
+        {
+         "pair": 4,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "louder"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 1,
+      "points": 1.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 0
+      },
+      "seconds": 244.6,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "p2m",
+       "clip_b": "p2o",
+       "clip_c": "p3m",
+       "clip_d": "p3o",
+       "clip_e": "p4m",
+       "clip_f": "p4o",
+       "clip_g": "p1m",
+       "clip_h": "p1o"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 2,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 3,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 4,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 4.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 3
+      },
+      "seconds": 72.5,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "p2o",
+       "clip_b": "p2m",
+       "clip_c": "p4o",
+       "clip_d": "p4m",
+       "clip_e": "p3o",
+       "clip_f": "p3m",
+       "clip_g": "p1o",
+       "clip_h": "p1m"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "louder"
+        },
+        {
+         "pair": 2,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 3,
+         "different": true,
+         "part": "bass",
+         "bar": 4,
+         "change": "pitch lower"
+        },
+        {
+         "pair": 4,
+         "different": true,
+         "part": "hats",
+         "bar": 3,
+         "change": "missing"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 1,
+      "points": 2.0,
+      "max": 4,
+      "extra": {
+       "direction_right": 1
+      },
+      "seconds": 133.7,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "p3m",
+       "clip_b": "p3o",
+       "clip_c": "p1m",
+       "clip_d": "p1o",
+       "clip_e": "p4m",
+       "clip_f": "p4o",
+       "clip_g": "p2m",
+       "clip_h": "p2o"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 2,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 3,
+         "different": false,
+         "part": null,
+         "bar": null,
+         "change": null
+        },
+        {
+         "pair": 4,
+         "different": true,
+         "part": "snare",
+         "bar": 2,
+         "change": "quieter"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "name": "4 Describe a patch",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>, clip_b.<audio>, clip_c.<audio>, clip_d.<audio>, clip_e.<audio>, clip_f.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nEach clip is one synth patch playing the same short phrase. Describe each patch with these fixed words: wave (sine, triangle, saw, square), brightness (dark, medium, bright), envelope (pluck = short decay to silence, pad = slow fade-in, sustained = instant start and holds), unison (thin = one voice, thick = several detuned voices / chorus-like beating), distortion (clean, driven), sub (yes = a sub-bass octave underneath, no), plus one short sentence in your own words. JSON: {\"clip_a\": {\"wave\": \"...\", \"brightness\": \"...\", \"envelope\": \"...\", \"unison\": \"...\", \"distortion\": \"...\", \"sub\": \"...\", \"words\": \"...\"}, ...one entry per clip}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "d1: wave saw, brightness bright, envelope sustained, unison thin, distortion clean, sub no; d2: wave square, brightness dark, envelope pluck, unison thin, distortion clean, sub yes; d3: wave saw, brightness bright, envelope pad, unison thick, distortion clean, sub no; d4: wave triangle, brightness dark, envelope pluck, unison thin, distortion clean, sub no; d5: wave saw, envelope sustained, unison thick, distortion driven, sub yes; d6: wave square, brightness bright, envelope pad, unison thin, distortion driven, sub no",
+   "scoring": "1 point per trait that matches the patch settings (one ambiguous brightness left out).",
+   "percent": {
+    "astra": [
+     82.85714285714286,
+     85.71428571428571,
+     88.57142857142857
+    ],
+    "neon": [
+     68.57142857142857,
+     71.42857142857143,
+     71.42857142857143
+    ]
+   },
+   "extra": {
+    "astra": {},
+    "neon": {}
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 29.0,
+      "max": 35,
+      "extra": {},
+      "seconds": 64.9,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s4_d3",
+       "clip_b": "s4_d5",
+       "clip_c": "s4_d6",
+       "clip_d": "s4_d2",
+       "clip_e": "s4_d1",
+       "clip_f": "s4_d4"
+      },
+      "answer": {
+       "clip_a": {
+        "wave": "saw",
+        "brightness": "bright",
+        "envelope": "pad",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "Airy, brassy swells with a shimmering detuned texture."
+       },
+       "clip_b": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "sustained",
+        "unison": "thick",
+        "distortion": "driven",
+        "sub": "yes",
+        "words": "Heavy, growling bass with pronounced beating and a deep rumbling foundation."
+       },
+       "clip_c": {
+        "wave": "saw",
+        "brightness": "bright",
+        "envelope": "pad",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A focused, buzzy brass tone that swells into each note."
+       },
+       "clip_d": {
+        "wave": "triangle",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "Short, rounded bass knocks with a soft woody edge."
+       },
+       "clip_e": {
+        "wave": "square",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A steady, hollow electronic buzz with sharply defined note boundaries."
+       },
+       "clip_f": {
+        "wave": "sine",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "Very short, pure pitched pops with almost no audible harmonic edge."
+       }
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 30.0,
+      "max": 35,
+      "extra": {},
+      "seconds": 117.8,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s4_d5",
+       "clip_b": "s4_d1",
+       "clip_c": "s4_d2",
+       "clip_d": "s4_d6",
+       "clip_e": "s4_d3",
+       "clip_f": "s4_d4"
+      },
+      "answer": {
+       "clip_a": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "sustained",
+        "unison": "thick",
+        "distortion": "driven",
+        "sub": "yes",
+        "words": "A heavy, growling bass with pronounced swirling movement and a gritty edge."
+       },
+       "clip_b": {
+        "wave": "square",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A steady, hollow electronic buzz with sharply defined starts and stops."
+       },
+       "clip_c": {
+        "wave": "triangle",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "yes",
+        "words": "A short, rounded bass thump with a soft woody attack."
+       },
+       "clip_d": {
+        "wave": "saw",
+        "brightness": "bright",
+        "envelope": "pad",
+        "unison": "thin",
+        "distortion": "driven",
+        "sub": "no",
+        "words": "A brassy, raspy tone that swells into a strong, dense buzz."
+       },
+       "clip_e": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "pad",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A lush, string-like swell with clearly audible detuned voices shimmering together."
+       },
+       "clip_f": {
+        "wave": "sine",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A very short, pure, rounded electronic ping with almost no audible buzz."
+       }
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 31.0,
+      "max": 35,
+      "extra": {},
+      "seconds": 93.7,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s4_d4",
+       "clip_b": "s4_d6",
+       "clip_c": "s4_d5",
+       "clip_d": "s4_d1",
+       "clip_e": "s4_d2",
+       "clip_f": "s4_d3"
+      },
+      "answer": {
+       "clip_a": {
+        "wave": "sine",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A pure, rounded little pop that disappears almost immediately."
+       },
+       "clip_b": {
+        "wave": "saw",
+        "brightness": "bright",
+        "envelope": "pad",
+        "unison": "thin",
+        "distortion": "driven",
+        "sub": "no",
+        "words": "A brassy buzz that swells into a strong, slightly gritty tone."
+       },
+       "clip_c": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "sustained",
+        "unison": "thick",
+        "distortion": "driven",
+        "sub": "yes",
+        "words": "A heavy growling bass with pronounced detuned movement and a deep foundation."
+       },
+       "clip_d": {
+        "wave": "square",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A hollow, buzzy electronic tone with abrupt starts and stops."
+       },
+       "clip_e": {
+        "wave": "triangle",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "yes",
+        "words": "A short, muted bass knock with a soft but weighty bottom."
+       },
+       "clip_f": {
+        "wave": "saw",
+        "brightness": "bright",
+        "envelope": "pad",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A swelling string-like sound with a shimmering chorus and audible beating."
+       }
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 24.0,
+      "max": 35,
+      "extra": {},
+      "seconds": 79.1,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s4_d3",
+       "clip_b": "s4_d5",
+       "clip_c": "s4_d6",
+       "clip_d": "s4_d2",
+       "clip_e": "s4_d1",
+       "clip_f": "s4_d4"
+      },
+      "answer": {
+       "clip_a": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "pad",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A warm, lush detuned saw pad with slow swelling attacks and smooth chorus-like shimmer."
+       },
+       "clip_b": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "driven",
+        "sub": "yes",
+        "words": "A heavy, gritty overdriven synth bass with a deep sub-bass octave reinforcing every sustained note."
+       },
+       "clip_c": {
+        "wave": "saw",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A wide-open, buzzy bright supersaw lead with instant attacks and clear detuned unison beating."
+       },
+       "clip_d": {
+        "wave": "triangle",
+        "brightness": "medium",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A clean, woody, mellow single-voice triangle pluck with crisp short notes and gentle overtones."
+       },
+       "clip_e": {
+        "wave": "square",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A raw, hollow, chiptune-like bright square wave playing steady sustained single-voice notes."
+       },
+       "clip_f": {
+        "wave": "sine",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A very soft, pure, dark sine-wave pluck with round fundamental tones and virtually no upper harmonics."
+       }
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 25.0,
+      "max": 35,
+      "extra": {},
+      "seconds": 107.0,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s4_d5",
+       "clip_b": "s4_d1",
+       "clip_c": "s4_d2",
+       "clip_d": "s4_d6",
+       "clip_e": "s4_d3",
+       "clip_f": "s4_d4"
+      },
+      "answer": {
+       "clip_a": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "driven",
+        "sub": "yes",
+        "words": "A heavy, gritty overdriven bass synth reinforced by a deep sub-octave underneath."
+       },
+       "clip_b": {
+        "wave": "square",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A raw, clean, hollow retro square lead with crisp upper harmonics and steady notes."
+       },
+       "clip_c": {
+        "wave": "triangle",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A soft, woody, mellow plucked tone with gentle odd harmonics and a quick decay."
+       },
+       "clip_d": {
+        "wave": "saw",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A bright, buzzy, wide detuned supersaw lead with lively chorus-like beating."
+       },
+       "clip_e": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "pad",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A warm, lush, slowly swelling detuned synth pad with smooth chorus shimmer."
+       },
+       "clip_f": {
+        "wave": "sine",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A very pure, soft, glassy sine pluck with virtually no overtones and a short decay."
+       }
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 25.0,
+      "max": 35,
+      "extra": {},
+      "seconds": 84.5,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s4_d4",
+       "clip_b": "s4_d6",
+       "clip_c": "s4_d5",
+       "clip_d": "s4_d1",
+       "clip_e": "s4_d2",
+       "clip_f": "s4_d3"
+      },
+      "answer": {
+       "clip_a": {
+        "wave": "sine",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A pure, clean, soft sine-wave pluck with virtually no upper harmonics or chorusing."
+       },
+       "clip_b": {
+        "wave": "saw",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A bright, buzzy, sustained supersaw lead with wide detuned unison shimmer."
+       },
+       "clip_c": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "driven",
+        "sub": "yes",
+        "words": "A heavy, overdriven sustained synth bass reinforced by a deep sub-bass octave underneath."
+       },
+       "clip_d": {
+        "wave": "square",
+        "brightness": "bright",
+        "envelope": "sustained",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A raw, hollow, chiptune-like single-voice square wave with sharp sustained notes."
+       },
+       "clip_e": {
+        "wave": "triangle",
+        "brightness": "dark",
+        "envelope": "pluck",
+        "unison": "thin",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A mellow, clean, slightly woody triangle-wave pluck that decays quickly to silence."
+       },
+       "clip_f": {
+        "wave": "saw",
+        "brightness": "medium",
+        "envelope": "pad",
+        "unison": "thick",
+        "distortion": "clean",
+        "sub": "no",
+        "words": "A warm, lush, slowly fading-in detuned saw pad with smooth chorusing and mellowed highs."
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "name": "5 Modulation *",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>, clip_b.<audio>, clip_c.<audio>, clip_d.<audio>, clip_e.<audio>, clip_f.<audio>, clip_g.<audio>, clip_h.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nEach clip is one synth sound. Does anything in it MOVE or change over time while a note holds or repeats? For each movement: what moves (pick from: pitch, loudness, filter cutoff / brightness, waveform shape / wavetable position, stereo, noise), how fast (cycles per second, or \"per note\" if it restarts with every note), and how deep (subtle, medium, strong). If nothing moves, say static. JSON: {\"clip_a\": {\"static\": true|false, \"moving\": [{\"what\": \"...\", \"rate_hz\": <number or \"per note\">, \"depth\": \"...\"}]}, ...one entry per clip}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "M0: static; M1: filter at 1.0 Hz; M2: filter at 4.0 Hz; M3: wavetable at 0.5 Hz; M4: pitch at 5.0 Hz; M5: loudness at 3.0 Hz; M6: filter at per note Hz; M7: wavetable, filter at [0.5, 3.0] Hz",
+   "scoring": "Static clip: 1 point for 'static'. Each movement: 1 point for the right target, 1 for the rate within 30 % (or 'per note').",
+   "percent": {
+    "astra": [
+     100.0,
+     94.11764705882354,
+     94.11764705882354
+    ],
+    "neon": [
+     52.94117647058823,
+     35.294117647058826,
+     52.94117647058823
+    ]
+   },
+   "extra": {
+    "astra": {},
+    "neon": {}
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 17.0,
+      "max": 17,
+      "extra": {},
+      "seconds": 123.5,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s5_M1",
+       "clip_b": "s5_M3",
+       "clip_c": "s5_M4",
+       "clip_d": "s5_M2",
+       "clip_e": "s5_M6",
+       "clip_f": "s5_M0",
+       "clip_g": "s5_M5",
+       "clip_h": "s5_M7"
+      },
+      "answer": {
+       "clip_a": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 1,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_b": {
+        "static": false,
+        "moving": [
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 0.5,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_c": {
+        "static": false,
+        "moving": [
+         {
+          "what": "pitch",
+          "rate_hz": 5,
+          "depth": "medium"
+         }
+        ]
+       },
+       "clip_d": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 4,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_e": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": "per note",
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_f": {
+        "static": true,
+        "moving": []
+       },
+       "clip_g": {
+        "static": false,
+        "moving": [
+         {
+          "what": "loudness",
+          "rate_hz": 3,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_h": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 3,
+          "depth": "strong"
+         },
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 0.5,
+          "depth": "strong"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 16.0,
+      "max": 17,
+      "extra": {},
+      "seconds": 109.9,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s5_M7",
+       "clip_b": "s5_M4",
+       "clip_c": "s5_M2",
+       "clip_d": "s5_M1",
+       "clip_e": "s5_M6",
+       "clip_f": "s5_M0",
+       "clip_g": "s5_M3",
+       "clip_h": "s5_M5"
+      },
+      "answer": {
+       "clip_a": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 3,
+          "depth": "strong"
+         },
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 0.5,
+          "depth": "medium"
+         }
+        ]
+       },
+       "clip_b": {
+        "static": false,
+        "moving": [
+         {
+          "what": "pitch",
+          "rate_hz": 5,
+          "depth": "medium"
+         }
+        ]
+       },
+       "clip_c": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 4,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_d": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 1,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_e": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": "per note",
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_f": {
+        "static": true,
+        "moving": []
+       },
+       "clip_g": {
+        "static": false,
+        "moving": [
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 0.5,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_h": {
+        "static": false,
+        "moving": [
+         {
+          "what": "loudness",
+          "rate_hz": 2,
+          "depth": "strong"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 16.0,
+      "max": 17,
+      "extra": {},
+      "seconds": 78.2,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s5_M4",
+       "clip_b": "s5_M2",
+       "clip_c": "s5_M6",
+       "clip_d": "s5_M7",
+       "clip_e": "s5_M3",
+       "clip_f": "s5_M0",
+       "clip_g": "s5_M1",
+       "clip_h": "s5_M5"
+      },
+      "answer": {
+       "clip_a": {
+        "static": false,
+        "moving": [
+         {
+          "what": "pitch",
+          "rate_hz": 5,
+          "depth": "medium"
+         }
+        ]
+       },
+       "clip_b": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 4,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_c": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": "per note",
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_d": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 3,
+          "depth": "strong"
+         },
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 0.5,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_e": {
+        "static": false,
+        "moving": [
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 0.5,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_f": {
+        "static": true,
+        "moving": []
+       },
+       "clip_g": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 1,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_h": {
+        "static": false,
+        "moving": [
+         {
+          "what": "loudness",
+          "rate_hz": 2,
+          "depth": "strong"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 9.0,
+      "max": 17,
+      "extra": {},
+      "seconds": 223.6,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s5_M1",
+       "clip_b": "s5_M3",
+       "clip_c": "s5_M4",
+       "clip_d": "s5_M2",
+       "clip_e": "s5_M6",
+       "clip_f": "s5_M0",
+       "clip_g": "s5_M5",
+       "clip_h": "s5_M7"
+      },
+      "answer": {
+       "clip_a": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 2,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_b": {
+        "static": false,
+        "moving": [
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 0.75,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_c": {
+        "static": false,
+        "moving": [
+         {
+          "what": "pitch",
+          "rate_hz": 5,
+          "depth": "medium"
+         }
+        ]
+       },
+       "clip_d": {
+        "static": false,
+        "moving": [
+         {
+          "what": "loudness",
+          "rate_hz": 4,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_e": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": "per note",
+          "depth": "strong"
+         },
+         {
+          "what": "loudness",
+          "rate_hz": "per note",
+          "depth": "medium"
+         }
+        ]
+       },
+       "clip_f": {
+        "static": true,
+        "moving": []
+       },
+       "clip_g": {
+        "static": false,
+        "moving": [
+         {
+          "what": "loudness",
+          "rate_hz": 4,
+          "depth": "subtle"
+         }
+        ]
+       },
+       "clip_h": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 1.5,
+          "depth": "strong"
+         },
+         {
+          "what": "loudness",
+          "rate_hz": 4.5,
+          "depth": "strong"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 6.0,
+      "max": 17,
+      "extra": {},
+      "seconds": 160.7,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s5_M7",
+       "clip_b": "s5_M4",
+       "clip_c": "s5_M2",
+       "clip_d": "s5_M1",
+       "clip_e": "s5_M6",
+       "clip_f": "s5_M0",
+       "clip_g": "s5_M3",
+       "clip_h": "s5_M5"
+      },
+      "answer": {
+       "clip_a": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 2,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_b": {
+        "static": false,
+        "moving": [
+         {
+          "what": "pitch",
+          "rate_hz": 5,
+          "depth": "medium"
+         }
+        ]
+       },
+       "clip_c": {
+        "static": false,
+        "moving": [
+         {
+          "what": "loudness",
+          "rate_hz": 4,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_d": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": "per note",
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_e": {
+        "static": false,
+        "moving": [
+         {
+          "what": "pitch",
+          "rate_hz": "per note",
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_f": {
+        "static": true,
+        "moving": []
+       },
+       "clip_g": {
+        "static": false,
+        "moving": [
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 0.75,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_h": {
+        "static": false,
+        "moving": [
+         {
+          "what": "stereo",
+          "rate_hz": 1.5,
+          "depth": "strong"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 9.0,
+      "max": 17,
+      "extra": {},
+      "seconds": 300.2,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s5_M4",
+       "clip_b": "s5_M2",
+       "clip_c": "s5_M6",
+       "clip_d": "s5_M7",
+       "clip_e": "s5_M3",
+       "clip_f": "s5_M0",
+       "clip_g": "s5_M1",
+       "clip_h": "s5_M5"
+      },
+      "answer": {
+       "clip_a": {
+        "static": false,
+        "moving": [
+         {
+          "what": "pitch",
+          "rate_hz": 5,
+          "depth": "subtle"
+         }
+        ]
+       },
+       "clip_b": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 4,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_c": {
+        "static": true,
+        "moving": []
+       },
+       "clip_d": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": 2,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_e": {
+        "static": false,
+        "moving": [
+         {
+          "what": "waveform shape / wavetable position",
+          "rate_hz": 1,
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_f": {
+        "static": true,
+        "moving": []
+       },
+       "clip_g": {
+        "static": false,
+        "moving": [
+         {
+          "what": "filter cutoff / brightness",
+          "rate_hz": "per note",
+          "depth": "strong"
+         }
+        ]
+       },
+       "clip_h": {
+        "static": false,
+        "moving": [
+         {
+          "what": "loudness",
+          "rate_hz": 6,
+          "depth": "medium"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "name": "6 Closer + which knob",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>, clip_b.<audio>, clip_c.<audio>, clip_d.<audio>, clip_e.<audio>, clip_f.<audio>, clip_g.<audio>, clip_h.<audio>, clip_i.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nThere are 3 sets (set 1: reference clip_a, candidates clip_b and clip_c; set 2: reference clip_d, candidates clip_e and clip_f; set 3: reference clip_g, candidates clip_h and clip_i). In each set the two candidates are attempts to rebuild the reference synth patch; each candidate differs from the reference in ONE synth control only (the same control for both candidates in a set). For each set: which candidate is closer to the reference, and which control differs (pick one: filter cutoff, resonance, attack, release, drive, unison detune, wave, other). JSON: {\"sets\": [{\"set\": 1, \"closer\": \"clip_x\", \"control\": \"...\"}]}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "in every set the 'near' candidate is closer; the control is filter cutoff, resonance, attack, drive, unison detune, release",
+   "scoring": "Per set: 1 point for picking the near candidate, 1 for naming the control that changed.",
+   "percent": {
+    "astra": [
+     91.66666666666667,
+     91.66666666666667,
+     91.66666666666667
+    ],
+    "neon": [
+     83.33333333333333,
+     91.66666666666667,
+     91.66666666666667
+    ]
+   },
+   "extra": {
+    "astra": {},
+    "neon": {}
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 6.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 64.5,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s6_k1_ref",
+       "clip_b": "s6_k1_far",
+       "clip_c": "s6_k1_near",
+       "clip_d": "s6_k2_ref",
+       "clip_e": "s6_k2_far",
+       "clip_f": "s6_k2_near",
+       "clip_g": "s6_k3_ref",
+       "clip_h": "s6_k3_far",
+       "clip_i": "s6_k3_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_c",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_f",
+         "control": "resonance"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "attack"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 1,
+      "order": 1,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 80.6,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s6_k4_ref",
+       "clip_b": "s6_k4_far",
+       "clip_c": "s6_k4_near",
+       "clip_d": "s6_k5_ref",
+       "clip_e": "s6_k5_near",
+       "clip_f": "s6_k5_far",
+       "clip_g": "s6_k6_ref",
+       "clip_h": "s6_k6_far",
+       "clip_i": "s6_k6_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_c",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_e",
+         "control": "unison detune"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "release"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 6.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 52.7,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s6_k1_ref",
+       "clip_b": "s6_k1_near",
+       "clip_c": "s6_k1_far",
+       "clip_d": "s6_k2_ref",
+       "clip_e": "s6_k2_far",
+       "clip_f": "s6_k2_near",
+       "clip_g": "s6_k3_ref",
+       "clip_h": "s6_k3_far",
+       "clip_i": "s6_k3_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_b",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_f",
+         "control": "resonance"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "attack"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 1,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 69.6,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s6_k4_ref",
+       "clip_b": "s6_k4_far",
+       "clip_c": "s6_k4_near",
+       "clip_d": "s6_k5_ref",
+       "clip_e": "s6_k5_far",
+       "clip_f": "s6_k5_near",
+       "clip_g": "s6_k6_ref",
+       "clip_h": "s6_k6_far",
+       "clip_i": "s6_k6_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_c",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_f",
+         "control": "unison detune"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "release"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 6.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 63.2,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s6_k1_ref",
+       "clip_b": "s6_k1_far",
+       "clip_c": "s6_k1_near",
+       "clip_d": "s6_k2_ref",
+       "clip_e": "s6_k2_far",
+       "clip_f": "s6_k2_near",
+       "clip_g": "s6_k3_ref",
+       "clip_h": "s6_k3_far",
+       "clip_i": "s6_k3_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_c",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_f",
+         "control": "resonance"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "attack"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 1,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 49.9,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s6_k4_ref",
+       "clip_b": "s6_k4_near",
+       "clip_c": "s6_k4_far",
+       "clip_d": "s6_k5_ref",
+       "clip_e": "s6_k5_near",
+       "clip_f": "s6_k5_far",
+       "clip_g": "s6_k6_ref",
+       "clip_h": "s6_k6_near",
+       "clip_i": "s6_k6_far"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_b",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_e",
+         "control": "unison detune"
+        },
+        {
+         "set": 3,
+         "closer": "clip_h",
+         "control": "release"
+        }
+       ]
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 42.4,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s6_k1_ref",
+       "clip_b": "s6_k1_far",
+       "clip_c": "s6_k1_near",
+       "clip_d": "s6_k2_ref",
+       "clip_e": "s6_k2_far",
+       "clip_f": "s6_k2_near",
+       "clip_g": "s6_k3_ref",
+       "clip_h": "s6_k3_far",
+       "clip_i": "s6_k3_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_c",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_f",
+         "control": "unison detune"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "attack"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 1,
+      "order": 1,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 48.3,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s6_k4_ref",
+       "clip_b": "s6_k4_far",
+       "clip_c": "s6_k4_near",
+       "clip_d": "s6_k5_ref",
+       "clip_e": "s6_k5_near",
+       "clip_f": "s6_k5_far",
+       "clip_g": "s6_k6_ref",
+       "clip_h": "s6_k6_far",
+       "clip_i": "s6_k6_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_c",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_e",
+         "control": "unison detune"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "release"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 6.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 68.5,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s6_k1_ref",
+       "clip_b": "s6_k1_near",
+       "clip_c": "s6_k1_far",
+       "clip_d": "s6_k2_ref",
+       "clip_e": "s6_k2_far",
+       "clip_f": "s6_k2_near",
+       "clip_g": "s6_k3_ref",
+       "clip_h": "s6_k3_far",
+       "clip_i": "s6_k3_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_b",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_f",
+         "control": "resonance"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "attack"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 1,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 41.8,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s6_k4_ref",
+       "clip_b": "s6_k4_far",
+       "clip_c": "s6_k4_near",
+       "clip_d": "s6_k5_ref",
+       "clip_e": "s6_k5_far",
+       "clip_f": "s6_k5_near",
+       "clip_g": "s6_k6_ref",
+       "clip_h": "s6_k6_far",
+       "clip_i": "s6_k6_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_c",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_f",
+         "control": "unison detune"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "release"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 6.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 101.9,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s6_k1_ref",
+       "clip_b": "s6_k1_far",
+       "clip_c": "s6_k1_near",
+       "clip_d": "s6_k2_ref",
+       "clip_e": "s6_k2_far",
+       "clip_f": "s6_k2_near",
+       "clip_g": "s6_k3_ref",
+       "clip_h": "s6_k3_far",
+       "clip_i": "s6_k3_near"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_c",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_f",
+         "control": "resonance"
+        },
+        {
+         "set": 3,
+         "closer": "clip_i",
+         "control": "attack"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 1,
+      "points": 5.0,
+      "max": 6,
+      "extra": {},
+      "seconds": 66.5,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s6_k4_ref",
+       "clip_b": "s6_k4_near",
+       "clip_c": "s6_k4_far",
+       "clip_d": "s6_k5_ref",
+       "clip_e": "s6_k5_near",
+       "clip_f": "s6_k5_far",
+       "clip_g": "s6_k6_ref",
+       "clip_h": "s6_k6_near",
+       "clip_i": "s6_k6_far"
+      },
+      "answer": {
+       "sets": [
+        {
+         "set": 1,
+         "closer": "clip_b",
+         "control": "filter cutoff"
+        },
+        {
+         "set": 2,
+         "closer": "clip_e",
+         "control": "unison detune"
+        },
+        {
+         "set": 3,
+         "closer": "clip_h",
+         "control": "release"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "name": "7 Effects in the edit bed",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nclip_a is a music bed with short sound effects dropped on top (whooshes, hits, pops, clicks, risers, camera shutters and similar). List every sound effect you hear on top of the music: the time in seconds where it starts and what kind it is. JSON: {\"effects\": [{\"time_s\": <number>, \"kind\": \"...\"}]}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "25 logged one-shots, e.g. 0.43 s pop/tap, 0.89 s whoosh, 1.42 s kit subboom, 1.85 s kit impact, 2.29 s punch/slap ...",
+   "scoring": "1 point per logged effect matched within 0.1 s (one answer per effect). Extra answers are false alarms.",
+   "percent": {
+    "astra": [
+     52.0,
+     32.0,
+     48.0
+    ],
+    "neon": [
+     4.0,
+     8.0,
+     20.0
+    ]
+   },
+   "extra": {
+    "astra": {
+     "false_alarms": 34
+    },
+    "neon": {
+     "false_alarms": 8
+    }
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 13.0,
+      "max": 25,
+      "extra": {
+       "false_alarms": 7
+      },
+      "seconds": 86.4,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s7_reel"
+      },
+      "answer": {
+       "effects": [
+        {
+         "time_s": 0.4,
+         "kind": "bubble pop"
+        },
+        {
+         "time_s": 0.8,
+         "kind": "fast swooshing whoosh"
+        },
+        {
+         "time_s": 2.2,
+         "kind": "sharp punch impact"
+        },
+        {
+         "time_s": 3.1,
+         "kind": "short static glitch"
+        },
+        {
+         "time_s": 4.5,
+         "kind": "electronic warbling riser"
+        },
+        {
+         "time_s": 4.9,
+         "kind": "rapid telephone-like ringing"
+        },
+        {
+         "time_s": 5.3,
+         "kind": "hard mechanical click"
+        },
+        {
+         "time_s": 5.6,
+         "kind": "deep sweeping whoosh"
+        },
+        {
+         "time_s": 6.5,
+         "kind": "camera shutter click"
+        },
+        {
+         "time_s": 7.7,
+         "kind": "airy rising sweep"
+        },
+        {
+         "time_s": 8.2,
+         "kind": "metallic impact with a bright ping"
+        },
+        {
+         "time_s": 8.6,
+         "kind": "rapid metallic ticking rattle"
+        },
+        {
+         "time_s": 9.6,
+         "kind": "sharp mechanical clack"
+        },
+        {
+         "time_s": 9.8,
+         "kind": "short airy swish"
+        },
+        {
+         "time_s": 10.3,
+         "kind": "low crackling impact"
+        },
+        {
+         "time_s": 10.9,
+         "kind": "quick low whoosh"
+        },
+        {
+         "time_s": 11.4,
+         "kind": "rapid pencil-like scratching"
+        },
+        {
+         "time_s": 11.9,
+         "kind": "paper rustling and crinkling"
+        },
+        {
+         "time_s": 12.5,
+         "kind": "sharp snapping clack"
+        },
+        {
+         "time_s": 13.3,
+         "kind": "breathy whoosh"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 8.0,
+      "max": 25,
+      "extra": {
+       "false_alarms": 14
+      },
+      "seconds": 77.3,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s7_reel"
+      },
+      "answer": {
+       "effects": [
+        {
+         "time_s": 0.47,
+         "kind": "bubble pop"
+        },
+        {
+         "time_s": 0.96,
+         "kind": "short rising whoosh"
+        },
+        {
+         "time_s": 2.23,
+         "kind": "light mechanical click"
+        },
+        {
+         "time_s": 2.36,
+         "kind": "sharp whip-like impact"
+        },
+        {
+         "time_s": 3.15,
+         "kind": "tiny click"
+        },
+        {
+         "time_s": 4.43,
+         "kind": "mechanical tick"
+        },
+        {
+         "time_s": 4.55,
+         "kind": "electronic warbling riser"
+        },
+        {
+         "time_s": 4.96,
+         "kind": "rapid telephone-like ringing"
+        },
+        {
+         "time_s": 5.37,
+         "kind": "hard snapping click"
+        },
+        {
+         "time_s": 5.6,
+         "kind": "deep sweeping whoosh"
+        },
+        {
+         "time_s": 6.81,
+         "kind": "camera shutter double-click"
+        },
+        {
+         "time_s": 8.03,
+         "kind": "airy rising sweep"
+        },
+        {
+         "time_s": 8.63,
+         "kind": "metallic impact with a high electronic squeak"
+        },
+        {
+         "time_s": 8.97,
+         "kind": "rapid metallic ticking rattle"
+        },
+        {
+         "time_s": 9.8,
+         "kind": "sharp mechanical clack"
+        },
+        {
+         "time_s": 9.98,
+         "kind": "short airy reverse whoosh"
+        },
+        {
+         "time_s": 10.42,
+         "kind": "low crackling crunch"
+        },
+        {
+         "time_s": 10.94,
+         "kind": "short low whoosh"
+        },
+        {
+         "time_s": 11.42,
+         "kind": "rapid scratching or scribbling"
+        },
+        {
+         "time_s": 12.06,
+         "kind": "paper-like crinkling and mechanical clicks"
+        },
+        {
+         "time_s": 12.63,
+         "kind": "camera shutter snap"
+        },
+        {
+         "time_s": 13.37,
+         "kind": "soft breathy swish"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 12.0,
+      "max": 25,
+      "extra": {
+       "false_alarms": 13
+      },
+      "seconds": 66.1,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s7_reel"
+      },
+      "answer": {
+       "effects": [
+        {
+         "time_s": 0.48,
+         "kind": "bubble pop"
+        },
+        {
+         "time_s": 0.92,
+         "kind": "low swooshing impact"
+        },
+        {
+         "time_s": 1.59,
+         "kind": "deep bass hit"
+        },
+        {
+         "time_s": 2.14,
+         "kind": "quick flick"
+        },
+        {
+         "time_s": 2.25,
+         "kind": "sharp punch slap"
+        },
+        {
+         "time_s": 2.94,
+         "kind": "short static burst and click"
+        },
+        {
+         "time_s": 4.04,
+         "kind": "deep booming impact"
+        },
+        {
+         "time_s": 4.37,
+         "kind": "mechanical click"
+        },
+        {
+         "time_s": 4.49,
+         "kind": "electronic warbling riser"
+        },
+        {
+         "time_s": 4.88,
+         "kind": "telephone-like ringing"
+        },
+        {
+         "time_s": 5.4,
+         "kind": "sharp shutter-like clack"
+        },
+        {
+         "time_s": 5.59,
+         "kind": "heavy sweeping whoosh"
+        },
+        {
+         "time_s": 6.51,
+         "kind": "camera shutter clicks"
+        },
+        {
+         "time_s": 7.56,
+         "kind": "airy rising sweep"
+        },
+        {
+         "time_s": 8.07,
+         "kind": "metallic impact with a squeak"
+        },
+        {
+         "time_s": 8.55,
+         "kind": "rapid metallic rattling"
+        },
+        {
+         "time_s": 9.67,
+         "kind": "sharp mechanical clack"
+        },
+        {
+         "time_s": 9.82,
+         "kind": "airy scraping whoosh"
+        },
+        {
+         "time_s": 10.38,
+         "kind": "muted double knock"
+        },
+        {
+         "time_s": 10.81,
+         "kind": "short low whoosh"
+        },
+        {
+         "time_s": 11.22,
+         "kind": "heavy thud"
+        },
+        {
+         "time_s": 11.36,
+         "kind": "rapid scribbling scratches"
+        },
+        {
+         "time_s": 11.94,
+         "kind": "crinkling and mechanical clicks"
+        },
+        {
+         "time_s": 12.56,
+         "kind": "short swish into a snapping impact"
+        },
+        {
+         "time_s": 13.32,
+         "kind": "breathy outward whoosh"
+        }
+       ]
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 1.0,
+      "max": 25,
+      "extra": {
+       "false_alarms": 4
+      },
+      "seconds": 35.4,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s7_reel"
+      },
+      "answer": {
+       "effects": [
+        {
+         "time_s": 2.0,
+         "kind": "pop"
+        },
+        {
+         "time_s": 4.8,
+         "kind": "whoosh"
+        },
+        {
+         "time_s": 7.8,
+         "kind": "camera shutter"
+        },
+        {
+         "time_s": 10.0,
+         "kind": "riser"
+        },
+        {
+         "time_s": 12.0,
+         "kind": "hit"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 2.0,
+      "max": 25,
+      "extra": {
+       "false_alarms": 3
+      },
+      "seconds": 49.3,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s7_reel"
+      },
+      "answer": {
+       "effects": [
+        {
+         "time_s": 3.0,
+         "kind": "pop"
+        },
+        {
+         "time_s": 7.0,
+         "kind": "whoosh"
+        },
+        {
+         "time_s": 11.0,
+         "kind": "hit"
+        },
+        {
+         "time_s": 15.0,
+         "kind": "camera shutter"
+        },
+        {
+         "time_s": 18.5,
+         "kind": "riser"
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 5.0,
+      "max": 25,
+      "extra": {
+       "false_alarms": 1
+      },
+      "seconds": 39.6,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s7_reel"
+      },
+      "answer": {
+       "effects": [
+        {
+         "time_s": 1.8,
+         "kind": "pop"
+        },
+        {
+         "time_s": 4.5,
+         "kind": "whoosh"
+        },
+        {
+         "time_s": 7.2,
+         "kind": "camera shutter"
+        },
+        {
+         "time_s": 9.2,
+         "kind": "riser"
+        },
+        {
+         "time_s": 10.2,
+         "kind": "hit"
+        },
+        {
+         "time_s": 12.8,
+         "kind": "click"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "name": "8 Parts in a released song * (audio not shared)",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nclip_a is a 14-second excerpt of a finished song. List every part you hear (plain names like 808 / sub bass, kick, snare, hi-hat, ride, crash, pad, pluck, lead, vocal, FX / noise sweep ...), the time in seconds it first comes in (0 if it is already playing at the start) and when it stops if it stops before the end. JSON: {\"parts\": [{\"part\": \"...\", \"start_s\": <number>, \"end_s\": <number or null>}]}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "808: from 0.0 s; kick: from 6.39 s; snare: from 7.8 s; hat: from 0.57 s; ride: from 0.6 s; crash: from 2.31 s; pad: from 0.0 s; pluck: from 7.1 s; vocal: from 0.0 s; fx: from 0.0 s",
+   "scoring": "Per part of the song's part map: 1 point if named, 1 if its entry is within 1 s.",
+   "percent": {
+    "astra": [
+     70.0,
+     60.0,
+     60.0
+    ],
+    "neon": [
+     55.0,
+     55.0,
+     60.0
+    ]
+   },
+   "extra": {
+    "astra": {},
+    "neon": {}
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 14.0,
+      "max": 20,
+      "extra": {},
+      "seconds": 39.1,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s8_song"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "Atmospheric synth pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "Low bass drone",
+         "start_s": 0,
+         "end_s": 6.7
+        },
+        {
+         "part": "Processed male vocal",
+         "start_s": 0.2,
+         "end_s": 1.9
+        },
+        {
+         "part": "Reverberant background noise / texture",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "Muted metallic percussion",
+         "start_s": 3.5,
+         "end_s": 5.2
+        },
+        {
+         "part": "Rising noise sweep",
+         "start_s": 4.8,
+         "end_s": 6.7
+        },
+        {
+         "part": "Kick",
+         "start_s": 6.7,
+         "end_s": null
+        },
+        {
+         "part": "808 / sub bass",
+         "start_s": 6.7,
+         "end_s": null
+        },
+        {
+         "part": "Crash / impact FX",
+         "start_s": 6.7,
+         "end_s": 8.1
+        },
+        {
+         "part": "Snare / rimshot",
+         "start_s": 8,
+         "end_s": null
+        },
+        {
+         "part": "Processed male vocal",
+         "start_s": 8.3,
+         "end_s": 13.2
+        },
+        {
+         "part": "Plucked synth bass",
+         "start_s": 12,
+         "end_s": null
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 12.0,
+      "max": 20,
+      "extra": {},
+      "seconds": 35.1,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s8_song"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "Low bass drone",
+         "start_s": 0,
+         "end_s": 6.7
+        },
+        {
+         "part": "Atmospheric synth pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "Reverbed male vocal",
+         "start_s": 0,
+         "end_s": 1.7
+        },
+        {
+         "part": "Filtered percussion / ticking",
+         "start_s": 1.1,
+         "end_s": 5.6
+        },
+        {
+         "part": "High haunting synth lead",
+         "start_s": 3.9,
+         "end_s": null
+        },
+        {
+         "part": "Rising noise sweep",
+         "start_s": 4.7,
+         "end_s": 6.7
+        },
+        {
+         "part": "Kick",
+         "start_s": 6.7,
+         "end_s": null
+        },
+        {
+         "part": "808 / sub bass",
+         "start_s": 6.7,
+         "end_s": null
+        },
+        {
+         "part": "Impact / descending sweep",
+         "start_s": 6.7,
+         "end_s": 8.1
+        },
+        {
+         "part": "Snare / rimshot",
+         "start_s": 8.1,
+         "end_s": null
+        },
+        {
+         "part": "Reverbed male vocal",
+         "start_s": 9.1,
+         "end_s": 13.5
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 12.0,
+      "max": 20,
+      "extra": {},
+      "seconds": 55.1,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s8_song"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "Dark atmospheric synth pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "Low rumbling bass drone",
+         "start_s": 0,
+         "end_s": 6.6
+        },
+        {
+         "part": "Reverberant male vocal",
+         "start_s": 0,
+         "end_s": 1.7
+        },
+        {
+         "part": "Background ambience / distant voices",
+         "start_s": 0,
+         "end_s": 6.6
+        },
+        {
+         "part": "Muted percussion / clicks",
+         "start_s": 0.9,
+         "end_s": 4.4
+        },
+        {
+         "part": "High echoing synth tone",
+         "start_s": 4.2,
+         "end_s": 6.6
+        },
+        {
+         "part": "Rising noise sweep",
+         "start_s": 4.8,
+         "end_s": 6.7
+        },
+        {
+         "part": "Kick",
+         "start_s": 6.6,
+         "end_s": null
+        },
+        {
+         "part": "808 / sub bass",
+         "start_s": 6.6,
+         "end_s": null
+        },
+        {
+         "part": "Impact / descending whoosh",
+         "start_s": 6.6,
+         "end_s": 8.1
+        },
+        {
+         "part": "Snare / rimshot",
+         "start_s": 8.1,
+         "end_s": null
+        },
+        {
+         "part": "Reverberant male vocal",
+         "start_s": 8.4,
+         "end_s": 13.4
+        }
+       ]
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 11.0,
+      "max": 20,
+      "extra": {},
+      "seconds": 56.3,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s8_song"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "vocal",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "FX / noise sweep",
+         "start_s": 4.0,
+         "end_s": 6.8
+        },
+        {
+         "part": "crash",
+         "start_s": 6.8,
+         "end_s": 9.5
+        },
+        {
+         "part": "kick",
+         "start_s": 6.8,
+         "end_s": null
+        },
+        {
+         "part": "808 / sub bass",
+         "start_s": 6.8,
+         "end_s": null
+        },
+        {
+         "part": "snare",
+         "start_s": 8.6,
+         "end_s": null
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 11.0,
+      "max": 20,
+      "extra": {},
+      "seconds": 61.2,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s8_song"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "vocal",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "FX / noise sweep",
+         "start_s": 3.0,
+         "end_s": 6.8
+        },
+        {
+         "part": "kick",
+         "start_s": 6.8,
+         "end_s": null
+        },
+        {
+         "part": "808 / sub bass",
+         "start_s": 6.8,
+         "end_s": null
+        },
+        {
+         "part": "crash",
+         "start_s": 6.8,
+         "end_s": 9.5
+        },
+        {
+         "part": "snare",
+         "start_s": 8.4,
+         "end_s": null
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 12.0,
+      "max": 20,
+      "extra": {},
+      "seconds": 37.0,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s8_song"
+      },
+      "answer": {
+       "parts": [
+        {
+         "part": "pad",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "vocal",
+         "start_s": 0,
+         "end_s": null
+        },
+        {
+         "part": "FX / noise sweep",
+         "start_s": 4.5,
+         "end_s": 7.0
+        },
+        {
+         "part": "crash",
+         "start_s": 7.0,
+         "end_s": 9.5
+        },
+        {
+         "part": "808 / sub bass",
+         "start_s": 7.0,
+         "end_s": null
+        },
+        {
+         "part": "kick",
+         "start_s": 7.0,
+         "end_s": null
+        },
+        {
+         "part": "hi-hat",
+         "start_s": 7.0,
+         "end_s": null
+        },
+        {
+         "part": "snare",
+         "start_s": 8.7,
+         "end_s": null
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s9",
+   "name": "9 Render check (new vs reference)",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>, clip_b.<audio>, clip_c.<audio>, clip_d.<audio>, clip_e.<audio>, clip_f.<audio>, clip_g.<audio>, clip_h.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nThere are 4 pairs (pair 1: clip_a (reference render) and clip_b (new render); pair 2: clip_c (reference render) and clip_d (new render); pair 3: clip_e (reference render) and clip_f (new render); pair 4: clip_g (reference render) and clip_h (new render)). Each pair is the same short techno excerpt (8 bars at 128 BPM, one bar = 1.875 s) rendered by two programs. The new render may have ONE playback fault. For each pair: is the new render the same as the reference? If not: what is wrong (pick: click / dropout, reverb tail cut short, timing shift, missing part, level change, pitch change, other), and at what time in seconds. JSON: {\"pairs\": [{\"pair\": 1, \"same\": true|false, \"fault\": \"... or null\", \"time_s\": <number or null>}]}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "reference: an 8-bar techno excerpt at 128 BPM (made with ACE-Step) that stops at 15.0 s, then a reverb tail \u00b7 dropout at 4.22 s (bar 3) \u00b7 reverb tail cut at 15.12 s \u00b7 bar 2 moved one beat late (1.88 s) \u00b7 one pair identical",
+   "scoring": "Identical pair: 1 point for 'same'. Each fault: 1 point for the right fault, 1 for its time within 0.75 s. For the bar moved one beat late, 'dropout' also counts as the right fault: the move leaves one beat of silence at 1.88 s.",
+   "percent": {
+    "astra": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "neon": [
+     71.42857142857143,
+     71.42857142857143,
+     57.142857142857146
+    ]
+   },
+   "extra": {
+    "astra": {},
+    "neon": {}
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 7.0,
+      "max": 7,
+      "extra": {},
+      "seconds": 87.0,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s9_r1_ref",
+       "clip_b": "s9_r1_new",
+       "clip_c": "s9_r4_ref",
+       "clip_d": "s9_r4_new",
+       "clip_e": "s9_r3_ref",
+       "clip_f": "s9_r3_new",
+       "clip_g": "s9_r2_ref",
+       "clip_h": "s9_r2_new"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 4.3
+        },
+        {
+         "pair": 2,
+         "same": true,
+         "fault": null,
+         "time_s": null
+        },
+        {
+         "pair": 3,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 1.4
+        },
+        {
+         "pair": 4,
+         "same": false,
+         "fault": "reverb tail cut short",
+         "time_s": 15.1
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 7.0,
+      "max": 7,
+      "extra": {},
+      "seconds": 113.9,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s9_r2_ref",
+       "clip_b": "s9_r2_new",
+       "clip_c": "s9_r1_ref",
+       "clip_d": "s9_r1_new",
+       "clip_e": "s9_r4_ref",
+       "clip_f": "s9_r4_new",
+       "clip_g": "s9_r3_ref",
+       "clip_h": "s9_r3_new"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "same": false,
+         "fault": "reverb tail cut short",
+         "time_s": 15.12
+        },
+        {
+         "pair": 2,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 4.2
+        },
+        {
+         "pair": 3,
+         "same": true,
+         "fault": null,
+         "time_s": null
+        },
+        {
+         "pair": 4,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 1.875
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 7.0,
+      "max": 7,
+      "extra": {},
+      "seconds": 98.7,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s9_r4_ref",
+       "clip_b": "s9_r4_new",
+       "clip_c": "s9_r3_ref",
+       "clip_d": "s9_r3_new",
+       "clip_e": "s9_r2_ref",
+       "clip_f": "s9_r2_new",
+       "clip_g": "s9_r1_ref",
+       "clip_h": "s9_r1_new"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "same": true,
+         "fault": null,
+         "time_s": null
+        },
+        {
+         "pair": 2,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 1.875
+        },
+        {
+         "pair": 3,
+         "same": false,
+         "fault": "reverb tail cut short",
+         "time_s": 15.08
+        },
+        {
+         "pair": 4,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 4.1
+        }
+       ]
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 5.0,
+      "max": 7,
+      "extra": {},
+      "seconds": 270.8,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s9_r1_ref",
+       "clip_b": "s9_r1_new",
+       "clip_c": "s9_r4_ref",
+       "clip_d": "s9_r4_new",
+       "clip_e": "s9_r3_ref",
+       "clip_f": "s9_r3_new",
+       "clip_g": "s9_r2_ref",
+       "clip_h": "s9_r2_new"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 5.6
+        },
+        {
+         "pair": 2,
+         "same": true,
+         "fault": null,
+         "time_s": null
+        },
+        {
+         "pair": 3,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 3.0
+        },
+        {
+         "pair": 4,
+         "same": false,
+         "fault": "reverb tail cut short",
+         "time_s": 15.0
+        }
+       ]
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 5.0,
+      "max": 7,
+      "extra": {},
+      "seconds": 248.7,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s9_r2_ref",
+       "clip_b": "s9_r2_new",
+       "clip_c": "s9_r1_ref",
+       "clip_d": "s9_r1_new",
+       "clip_e": "s9_r4_ref",
+       "clip_f": "s9_r4_new",
+       "clip_g": "s9_r3_ref",
+       "clip_h": "s9_r3_new"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "same": false,
+         "fault": "reverb tail cut short",
+         "time_s": 15.0
+        },
+        {
+         "pair": 2,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 6.0
+        },
+        {
+         "pair": 3,
+         "same": true,
+         "fault": null,
+         "time_s": null
+        },
+        {
+         "pair": 4,
+         "same": false,
+         "fault": "timing shift",
+         "time_s": 3.75
+        }
+       ]
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 4.0,
+      "max": 7,
+      "extra": {},
+      "seconds": 158.7,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s9_r4_ref",
+       "clip_b": "s9_r4_new",
+       "clip_c": "s9_r3_ref",
+       "clip_d": "s9_r3_new",
+       "clip_e": "s9_r2_ref",
+       "clip_f": "s9_r2_new",
+       "clip_g": "s9_r1_ref",
+       "clip_h": "s9_r1_new"
+      },
+      "answer": {
+       "pairs": [
+        {
+         "pair": 1,
+         "same": true,
+         "fault": null,
+         "time_s": null
+        },
+        {
+         "pair": 2,
+         "same": false,
+         "fault": "click / dropout",
+         "time_s": 4.7
+        },
+        {
+         "pair": 3,
+         "same": false,
+         "fault": "reverb tail cut short",
+         "time_s": 15.0
+        },
+        {
+         "pair": 4,
+         "same": false,
+         "fault": "timing shift",
+         "time_s": 5.6
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "s10",
+   "name": "10 Effect type",
+   "prompt": "You are a listening assistant. This folder holds audio clips: clip_a.<audio>, clip_b.<audio>, clip_c.<audio>, clip_d.<audio>, clip_e.<audio>, clip_f.<audio>, clip_g.<audio>, clip_h.<audio>. Each MP4 is a black picture with an audio track; only the audio matters. Listen to every clip in full with your own built-in media / video understanding (for example a video_view or file-viewing tool with audio). Do NOT run shell commands, scripts, ffmpeg, python or any code, and do not open any other file. Answer only from what you hear.\n\nclip_a is a dry synth phrase. Every other clip is that same phrase through an effect (or possibly no effect at all). For each of the other clips name the effect (pick one: chorus, delay / echo, tape (wow, flutter, hiss), vinyl crackle, bitcrush / lo-fi, reverb, none) and, for a delay, the echo time in milliseconds. JSON: {\"clip_b\": {\"effect\": \"...\", \"delay_ms\": <number or null>}, ...one entry per clip except clip_a}\n\nReply with ONLY one JSON object and nothing else.",
+   "truth": "versions: chorus, delay, tape, vinyl, bitcrush, reverb, none \u00b7 delay 375 ms",
+   "scoring": "1 point per version with the right effect; 1 more for the delay time within 25 %.",
+   "percent": {
+    "astra": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "neon": [
+     100.0,
+     100.0,
+     100.0
+    ]
+   },
+   "extra": {
+    "astra": {},
+    "neon": {}
+   },
+   "runs": {
+    "astra": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 8.0,
+      "max": 8,
+      "extra": {},
+      "seconds": 94.0,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s10_dry",
+       "clip_b": "s10_tape",
+       "clip_c": "s10_none",
+       "clip_d": "s10_bitcrush",
+       "clip_e": "s10_chorus",
+       "clip_f": "s10_vinyl",
+       "clip_g": "s10_delay",
+       "clip_h": "s10_reverb"
+      },
+      "answer": {
+       "clip_b": {
+        "effect": "tape (wow, flutter, hiss)",
+        "delay_ms": null
+       },
+       "clip_c": {
+        "effect": "none",
+        "delay_ms": null
+       },
+       "clip_d": {
+        "effect": "bitcrush / lo-fi",
+        "delay_ms": null
+       },
+       "clip_e": {
+        "effect": "chorus",
+        "delay_ms": null
+       },
+       "clip_f": {
+        "effect": "vinyl crackle",
+        "delay_ms": null
+       },
+       "clip_g": {
+        "effect": "delay / echo",
+        "delay_ms": 375
+       },
+       "clip_h": {
+        "effect": "reverb",
+        "delay_ms": null
+       }
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 8.0,
+      "max": 8,
+      "extra": {},
+      "seconds": 77.8,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s10_dry",
+       "clip_b": "s10_chorus",
+       "clip_c": "s10_vinyl",
+       "clip_d": "s10_bitcrush",
+       "clip_e": "s10_none",
+       "clip_f": "s10_tape",
+       "clip_g": "s10_reverb",
+       "clip_h": "s10_delay"
+      },
+      "answer": {
+       "clip_b": {
+        "effect": "chorus",
+        "delay_ms": null
+       },
+       "clip_c": {
+        "effect": "vinyl crackle",
+        "delay_ms": null
+       },
+       "clip_d": {
+        "effect": "bitcrush / lo-fi",
+        "delay_ms": null
+       },
+       "clip_e": {
+        "effect": "none",
+        "delay_ms": null
+       },
+       "clip_f": {
+        "effect": "tape (wow, flutter, hiss)",
+        "delay_ms": null
+       },
+       "clip_g": {
+        "effect": "reverb",
+        "delay_ms": null
+       },
+       "clip_h": {
+        "effect": "delay / echo",
+        "delay_ms": 320
+       }
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 8.0,
+      "max": 8,
+      "extra": {},
+      "seconds": 80.5,
+      "tools": [
+       "video_understanding.get_metadata",
+       "video_understanding.video_view"
+      ],
+      "labels": {
+       "clip_a": "s10_dry",
+       "clip_b": "s10_reverb",
+       "clip_c": "s10_none",
+       "clip_d": "s10_bitcrush",
+       "clip_e": "s10_chorus",
+       "clip_f": "s10_tape",
+       "clip_g": "s10_vinyl",
+       "clip_h": "s10_delay"
+      },
+      "answer": {
+       "clip_b": {
+        "effect": "reverb",
+        "delay_ms": null
+       },
+       "clip_c": {
+        "effect": "none",
+        "delay_ms": null
+       },
+       "clip_d": {
+        "effect": "bitcrush / lo-fi",
+        "delay_ms": null
+       },
+       "clip_e": {
+        "effect": "chorus",
+        "delay_ms": null
+       },
+       "clip_f": {
+        "effect": "tape (wow, flutter, hiss)",
+        "delay_ms": null
+       },
+       "clip_g": {
+        "effect": "vinyl crackle",
+        "delay_ms": null
+       },
+       "clip_h": {
+        "effect": "delay / echo",
+        "delay_ms": 400
+       }
+      }
+     }
+    ],
+    "neon": [
+     {
+      "rep": 1,
+      "order": 0,
+      "points": 8.0,
+      "max": 8,
+      "extra": {},
+      "seconds": 84.3,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s10_dry",
+       "clip_b": "s10_tape",
+       "clip_c": "s10_none",
+       "clip_d": "s10_bitcrush",
+       "clip_e": "s10_chorus",
+       "clip_f": "s10_vinyl",
+       "clip_g": "s10_delay",
+       "clip_h": "s10_reverb"
+      },
+      "answer": {
+       "clip_b": {
+        "effect": "tape (wow, flutter, hiss)",
+        "delay_ms": null
+       },
+       "clip_c": {
+        "effect": "none",
+        "delay_ms": null
+       },
+       "clip_d": {
+        "effect": "bitcrush / lo-fi",
+        "delay_ms": null
+       },
+       "clip_e": {
+        "effect": "chorus",
+        "delay_ms": null
+       },
+       "clip_f": {
+        "effect": "vinyl crackle",
+        "delay_ms": null
+       },
+       "clip_g": {
+        "effect": "delay / echo",
+        "delay_ms": 350
+       },
+       "clip_h": {
+        "effect": "reverb",
+        "delay_ms": null
+       }
+      }
+     },
+     {
+      "rep": 2,
+      "order": 0,
+      "points": 8.0,
+      "max": 8,
+      "extra": {},
+      "seconds": 84.2,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s10_dry",
+       "clip_b": "s10_chorus",
+       "clip_c": "s10_vinyl",
+       "clip_d": "s10_bitcrush",
+       "clip_e": "s10_none",
+       "clip_f": "s10_tape",
+       "clip_g": "s10_reverb",
+       "clip_h": "s10_delay"
+      },
+      "answer": {
+       "clip_b": {
+        "effect": "chorus",
+        "delay_ms": null
+       },
+       "clip_c": {
+        "effect": "vinyl crackle",
+        "delay_ms": null
+       },
+       "clip_d": {
+        "effect": "bitcrush / lo-fi",
+        "delay_ms": null
+       },
+       "clip_e": {
+        "effect": "none",
+        "delay_ms": null
+       },
+       "clip_f": {
+        "effect": "tape (wow, flutter, hiss)",
+        "delay_ms": null
+       },
+       "clip_g": {
+        "effect": "reverb",
+        "delay_ms": null
+       },
+       "clip_h": {
+        "effect": "delay / echo",
+        "delay_ms": 300
+       }
+      }
+     },
+     {
+      "rep": 3,
+      "order": 0,
+      "points": 8.0,
+      "max": 8,
+      "extra": {},
+      "seconds": 90.7,
+      "tools": [
+       "read_file:DONE"
+      ],
+      "labels": {
+       "clip_a": "s10_dry",
+       "clip_b": "s10_reverb",
+       "clip_c": "s10_none",
+       "clip_d": "s10_bitcrush",
+       "clip_e": "s10_chorus",
+       "clip_f": "s10_tape",
+       "clip_g": "s10_vinyl",
+       "clip_h": "s10_delay"
+      },
+      "answer": {
+       "clip_b": {
+        "effect": "reverb",
+        "delay_ms": null
+       },
+       "clip_c": {
+        "effect": "none",
+        "delay_ms": null
+       },
+       "clip_d": {
+        "effect": "bitcrush / lo-fi",
+        "delay_ms": null
+       },
+       "clip_e": {
+        "effect": "chorus",
+        "delay_ms": null
+       },
+       "clip_f": {
+        "effect": "tape (wow, flutter, hiss)",
+        "delay_ms": null
+       },
+       "clip_g": {
+        "effect": "vinyl crackle",
+        "delay_ms": null
+       },
+       "clip_h": {
+        "effect": "delay / echo",
+        "delay_ms": 330
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById("ear-data").textContent);
+  var S = D.stages;
+  function mean(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var byId = {}; S.forEach(function (s) { byId[s.id] = s; });
+  function m(id, k) { return Math.round(mean(byId[id].percent[k])); }
+
+  // score rows
+  var rows = document.getElementById("rows");
+  S.forEach(function (s) {
+    var a = s.percent.astra, n = s.percent.neon, ma = mean(a), mn = mean(n);
+    var row = el("div", "row"); row.setAttribute("role", "group");
+    var st = el("div", "stage"); var link = el("a", null, s.name.replace(/^\d+ /, "")); link.href = "#ev-" + s.id;
+    st.appendChild(el("span", "num", s.name.split(" ")[0] + "  ")); st.appendChild(link); row.appendChild(st);
+    var ms = el("div", "meters");
+    [["a", a, ma, "Astra"], ["n", n, mn, "Neon"]].forEach(function (x) {
+      var mt = el("div", "meter " + x[0]); mt.setAttribute("role", "img");
+      mt.setAttribute("aria-label", x[3] + " " + Math.round(x[2]) + " percent, runs from " + Math.round(Math.min.apply(null, x[1])) + " to " + Math.round(Math.max.apply(null, x[1])));
+      var f = el("div", "fill"); f.style.width = x[2] + "%"; mt.appendChild(f);
+      var lo = Math.min.apply(null, x[1]), hi = Math.max.apply(null, x[1]);
+      if (hi - lo >= 1) { var r = el("div", "range"); r.style.left = lo + "%"; r.style.width = (hi - lo) + "%"; mt.appendChild(r); }
+      ms.appendChild(mt);
+    });
+    row.appendChild(ms);
+    var v = el("div", "vals"); v.appendChild(el("div", "va", Math.round(ma) + " %")); v.appendChild(el("div", "vn", Math.round(mn) + " %")); row.appendChild(v);
+    var d = ma - mn, lead = el("div", "lead");
+    var word = Math.abs(d) < 10 ? "about level" : (d > 0 ? "Astra ahead by " : "Neon ahead by ") + (Math.abs(d) < 10 ? "" : Math.round(Math.abs(d)) + " points");
+    if (s.id === "s10") word = "both 100 %: too easy to tell them apart";
+    lead.appendChild(el("b", null, word));
+    var ex = [];
+    ["astra", "neon"].forEach(function (k) { var e = s.extra[k] || {}; if (e.false_alarms != null) ex.push((k === "astra" ? "Astra" : "Neon") + " false alarms: " + e.false_alarms); });
+    if (ex.length) lead.appendChild(document.createTextNode(" · " + ex.join(" · ") + " (3 runs)"));
+    row.appendChild(lead);
+    rows.appendChild(row);
+  });
+
+  // takeaways, numbers from the data
+  function sum(k, id, f) { return byId[id].runs[k].reduce(function (t, r) { return t + f(r); }, 0); }
+  function prec(k) { var h = sum(k, "s7", function (r) { return r.points; }), fa = sum(k, "s7", function (r) { return (r.extra && r.extra.false_alarms) || 0; });
+    return Math.round(100 * h / (h + fa)) + " %"; }
+  function f1(k) { var h = sum(k, "s7", function (r) { return r.points; }), fa = sum(k, "s7", function (r) { return (r.extra && r.extra.false_alarms) || 0; }),
+    mx = sum(k, "s7", function (r) { return r.max; }), p = h / (h + fa), rc = h / mx; return (2 * p * rc / (p + rc)).toFixed(2); }
+  function s9fault(k, test) { var n = 0; byId.s9.runs[k].forEach(function (r) { var L = r.labels, keys = Object.keys(L).sort();
+    (r.answer && r.answer.pairs || []).forEach(function (p) { if ((L[keys[2 * (p.pair - 1)]] || "").indexOf("r3") > -1 && test(String(p.fault || "").toLowerCase())) n++; }); }); return n; }
+  function lateAs(k) { return s9fault(k, function (f) { return f.indexOf("drop") > -1 || f.indexOf("click") > -1; }); }
+  function lateTiming(k) { return s9fault(k, function (f) { return f.indexOf("timing") > -1 || f.indexOf("shift") > -1 || f.indexOf("late") > -1; }); }
+  document.getElementById("take-a").textContent =
+    "When parts come in: " + m("s2", "astra") + " % vs " + m("s2", "neon") + " % (Neon's entries landed on a round 0/4/8/12/16 s grid). Off-beat hits to 0.1 s: " +
+    m("s1", "astra") + " % vs " + m("s1", "neon") + " %, but that test has only 2 hits per run, so treat it as a hint. What moves in a synth and how fast: " + m("s5", "astra") + " % vs " + m("s5", "neon") + " % (a test first written while testing Astra).";
+  // identical pairs (test 3 pair p4, test 9 pair r4): how often each model called them different
+  function falseDiff(k) { var n = 0, tot = 0;
+    [["s3", "p4", function (p) { return p.different === true; }], ["s9", "r4", function (p) { return p.same === false; }]].forEach(function (t) {
+      byId[t[0]].runs[k].forEach(function (r) { var L = r.labels, keys = Object.keys(L).sort();
+        (r.answer && r.answer.pairs || []).forEach(function (p) { var src = L[keys[2 * (p.pair - 1)]] || "";
+          if (src.indexOf(t[1]) > -1) { tot++; if (t[2](p)) n++; } }); }); });
+    return [n, tot]; }
+  var fa = falseDiff("astra"), fn = falseDiff("neon");
+  // test 3 by order: changes found when the original clip came first (order 0) vs the changed clip first (order 1)
+  function found(k, o) { var n = 0, tot = 0;
+    byId.s3.runs[k].forEach(function (r) { if (r.order !== o) return; var L = r.labels, keys = Object.keys(L).sort();
+      (r.answer && r.answer.pairs || []).forEach(function (p) { var src = L[keys[2 * (p.pair - 1)]] || "";
+        if (src.indexOf("p4") < 0) { tot++; if (p.different === true) n++; } }); });
+    return n + " of " + tot; }
+  document.getElementById("take-n").textContent =
+    "Spotting a change between two clips: " + m("s3", "astra") + " % vs " + m("s3", "neon") + " %. Picking the closer of two synth patches and the knob that differs: " +
+    m("s6", "astra") + " % vs " + m("s6", "neon") + " %. Checking a new render against a reference: Astra " + m("s9", "astra") + " %, Neon " + m("s9", "neon") +
+    " %. Neon rarely calls a false difference (" + fn[0] + " of " + fn[1] + " identical pairs; Astra " + fa[0] + " of " + fa[1] + "), but it also says \"same\" too often: it flagged " +
+    found("neon", 0) + " changed pairs as different when the original clip came first and only " + found("neon", 1) + " when the changed clip came first (Astra: " + found("astra", 0) + " and " + found("astra", 1) +
+    "; counting only \"different\", not whether the part and bar were right).";
+  document.getElementById("take-x").textContent =
+    "25 short effects over a music bed, found within 0.1 s: Astra " + m("s7", "astra") + " %, Neon " + m("s7", "neon") + " %. About half of what each one reported was not there (" +
+    prec("astra") + " and " + prec("neon") + " of reported effects were real; F1 " + f1("astra") + " vs " + f1("neon") + "). Treat any \"there's an effect at X s\" as something to check.";
+
+  // evidence cards
+  var ev = document.getElementById("ev");
+  S.forEach(function (s) {
+    var d = el("details", "ev"); d.id = "ev-" + s.id;
+    var sm = el("summary"); sm.appendChild(el("span", "t", s.name));
+    var sc = el("span", "sc"); var a1 = el("span", null, "A " + Math.round(mean(s.percent.astra)) + " %"); a1.style.color = "var(--astra)";
+    var n1 = el("span", null, "N " + Math.round(mean(s.percent.neon)) + " %"); n1.style.color = "var(--neon)";
+    sc.appendChild(a1); sc.appendChild(document.createTextNode("  ")); sc.appendChild(n1); sm.appendChild(sc); d.appendChild(sm);
+    var b = el("div", "evb");
+    b.appendChild(el("h3", null, "Prompt (both models)")); b.appendChild(el("pre", null, s.prompt));
+    b.appendChild(el("h3", null, "Right answer")); b.appendChild(el("pre", null, s.truth));
+    b.appendChild(el("h3", null, "Scoring")); b.appendChild(el("p", null, s.scoring));
+    b.appendChild(el("h3", null, "Every run"));
+    var g = el("div", "runs");
+    ["astra", "neon"].forEach(function (k) {
+      s.runs[k].forEach(function (r) {
+        var c = el("div", "run " + (k === "astra" ? "a" : "n"));
+        c.appendChild(el("h4", null, (k === "astra" ? "Astra" : "Neon") + " · run " + r.rep + (s.id === "s3" || s.id === "s6" ? " · part " + (r.order + 1) : "") +
+          " · " + r.points + " / " + r.max + " points · " + Math.round(r.seconds) + " s"));
+        c.appendChild(el("pre", null, "clips: " + JSON.stringify(r.labels) + "\n\nanswer: " + JSON.stringify(r.answer, null, 1)));
+        c.appendChild(el("p", "tools", "tools used: " + (r.tools.join(", ") || "none recorded")));
+        g.appendChild(c);
+      });
+    });
+    b.appendChild(g); d.appendChild(b); ev.appendChild(d);
+  });
+  if (location.hash.indexOf("#ev-") === 0) { var t = document.getElementById(location.hash.slice(1)); if (t) t.open = true; }
+  window.addEventListener("hashchange", function () { var t = document.getElementById(location.hash.slice(1)); if (t && t.tagName === "DETAILS") t.open = true; });
+})();
+</script>
+</body>
+</html>

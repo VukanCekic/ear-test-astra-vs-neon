@@ -1,0 +1,506 @@
+{
+ "c0_silence": {
+  "dur": 4.0,
+  "sound": false
+ },
+ "c1_tone": {
+  "dur": 3.0,
+  "note": "A4",
+  "hz": 440
+ },
+ "t1_timing": {
+  "dur": 8.33,
+  "hits": [
+   [
+    "kick",
+    0.0
+   ],
+   [
+    "snare",
+    0.652
+   ],
+   [
+    "kick",
+    1.304
+   ],
+   [
+    "snare",
+    1.957
+   ],
+   [
+    "kick",
+    2.609
+   ],
+   [
+    "snare",
+    3.261
+   ],
+   [
+    "kick",
+    4.063
+   ],
+   [
+    "snare",
+    4.565
+   ],
+   [
+    "kick",
+    5.217
+   ],
+   [
+    "snare",
+    5.75
+   ],
+   [
+    "kick",
+    6.522
+   ],
+   [
+    "snare",
+    7.174
+   ]
+  ],
+  "off_grid": [
+   [
+    "kick",
+    4.063
+   ],
+   [
+    "snare",
+    5.75
+   ]
+  ]
+ },
+ "t2_parts": {
+  "dur": 21.37,
+  "parts": [
+   {
+    "part": "pad",
+    "start": 0.0
+   },
+   {
+    "part": "bass",
+    "start": 2.609
+   },
+   {
+    "part": "hats",
+    "start": 5.217
+   },
+   {
+    "part": "lead",
+    "start": 10.435
+   },
+   {
+    "part": "riser",
+    "start": 13.043,
+    "end": 18.261
+   }
+  ]
+ },
+ "t3_p1": {
+  "dur": 10.93,
+  "orig": "p1o",
+  "mod": "p1m",
+  "element": "hats",
+  "change": "removed",
+  "bar": 3
+ },
+ "t3_p2": {
+  "dur": 10.93,
+  "orig": "p2o",
+  "mod": "p2m",
+  "element": "snare",
+  "change": "louder",
+  "bar": 2
+ },
+ "t3_p3": {
+  "dur": 10.93,
+  "orig": "p3o",
+  "mod": "p3m",
+  "element": "bass",
+  "change": "flat",
+  "bar": 4
+ },
+ "t3_p4": {
+  "dur": 10.93,
+  "orig": "p4o",
+  "mod": "p4m",
+  "element": null,
+  "change": "same",
+  "bar": null
+ },
+ "_meta": {
+  "bpm": 92.0,
+  "beat_s": 0.6522,
+  "bar_s": 2.6087,
+  "sr": 44100
+ },
+ "c2_beeps": {
+  "dur": 6.0,
+  "count": 5,
+  "times": [
+   0.4,
+   1.15,
+   2.85,
+   3.3,
+   5.05
+  ]
+ },
+ "s4": {
+  "d1": {
+   "wave": "saw",
+   "brightness": "bright",
+   "envelope": "sustained",
+   "unison": "thin",
+   "distortion": "clean",
+   "sub": "no"
+  },
+  "d2": {
+   "wave": "square",
+   "brightness": "dark",
+   "envelope": "pluck",
+   "unison": "thin",
+   "distortion": "clean",
+   "sub": "yes"
+  },
+  "d3": {
+   "wave": "saw",
+   "brightness": "bright",
+   "envelope": "pad",
+   "unison": "thick",
+   "distortion": "clean",
+   "sub": "no"
+  },
+  "d4": {
+   "wave": "triangle",
+   "brightness": "dark",
+   "envelope": "pluck",
+   "unison": "thin",
+   "distortion": "clean",
+   "sub": "no"
+  },
+  "d5": {
+   "wave": "saw",
+   "brightness": null,
+   "envelope": "sustained",
+   "unison": "thick",
+   "distortion": "driven",
+   "sub": "yes"
+  },
+  "d6": {
+   "wave": "square",
+   "brightness": "bright",
+   "envelope": "pad",
+   "unison": "thin",
+   "distortion": "driven",
+   "sub": "no"
+  }
+ },
+ "s5": {
+  "M0": {
+   "what": [],
+   "rate": null
+  },
+  "M1": {
+   "what": [
+    "filter"
+   ],
+   "rate": 1.0
+  },
+  "M2": {
+   "what": [
+    "filter"
+   ],
+   "rate": 4.0
+  },
+  "M3": {
+   "what": [
+    "wavetable"
+   ],
+   "rate": 0.5
+  },
+  "M4": {
+   "what": [
+    "pitch"
+   ],
+   "rate": 5.0
+  },
+  "M5": {
+   "what": [
+    "loudness"
+   ],
+   "rate": 3.0
+  },
+  "M6": {
+   "what": [
+    "filter"
+   ],
+   "rate": "per note"
+  },
+  "M7": {
+   "what": [
+    "wavetable",
+    "filter"
+   ],
+   "rate": [
+    0.5,
+    3.0
+   ]
+  }
+ },
+ "s6": {
+  "k1": {
+   "knob": "filter cutoff"
+  },
+  "k2": {
+   "knob": "resonance"
+  },
+  "k3": {
+   "knob": "attack"
+  },
+  "k4": {
+   "knob": "drive"
+  },
+  "k5": {
+   "knob": "unison detune"
+  },
+  "k6": {
+   "knob": "release"
+  }
+ },
+ "s7": {
+  "effects": [
+   {
+    "t": 0.435,
+    "kind": "pop/tap"
+   },
+   {
+    "t": 0.889,
+    "kind": "whoosh"
+   },
+   {
+    "t": 1.418,
+    "kind": "kit subboom"
+   },
+   {
+    "t": 1.849,
+    "kind": "kit impact"
+   },
+   {
+    "t": 2.294,
+    "kind": "punch/slap"
+   },
+   {
+    "t": 2.994,
+    "kind": "kit impact"
+   },
+   {
+    "t": 3.913,
+    "kind": "whoosh"
+   },
+   {
+    "t": 4.504,
+    "kind": "ui click/beep"
+   },
+   {
+    "t": 4.951,
+    "kind": "ui click/beep"
+   },
+   {
+    "t": 5.665,
+    "kind": "whoosh"
+   },
+   {
+    "t": 6.153,
+    "kind": "hit"
+   },
+   {
+    "t": 6.586,
+    "kind": "shutter/camera"
+   },
+   {
+    "t": 7.005,
+    "kind": "kit riser"
+   },
+   {
+    "t": 7.767,
+    "kind": "drop"
+   },
+   {
+    "t": 8.285,
+    "kind": "kit ev1"
+   },
+   {
+    "t": 8.702,
+    "kind": "ui click/beep"
+   },
+   {
+    "t": 9.275,
+    "kind": "whoosh"
+   },
+   {
+    "t": 9.681,
+    "kind": "whoosh"
+   },
+   {
+    "t": 10.186,
+    "kind": "hit"
+   },
+   {
+    "t": 10.825,
+    "kind": "whoosh"
+   },
+   {
+    "t": 11.361,
+    "kind": "paper"
+   },
+   {
+    "t": 11.874,
+    "kind": "shutter/camera"
+   },
+   {
+    "t": 12.326,
+    "kind": "shutter/camera"
+   },
+   {
+    "t": 12.759,
+    "kind": "kit glitch"
+   },
+   {
+    "t": 13.189,
+    "kind": "whoosh"
+   }
+  ],
+  "dur": 13.87
+ },
+ "s8": {
+  "window_s": [
+   16.0,
+   30.0
+  ],
+  "roles": {
+   "808": {
+    "start": 0.0,
+    "end": null,
+    "ids": [
+     "808"
+    ],
+    "from_start": true
+   },
+   "kick": {
+    "start": 6.39,
+    "end": 12.82,
+    "ids": [
+     "kick"
+    ]
+   },
+   "snare": {
+    "start": 7.8,
+    "end": null,
+    "ids": [
+     "snare"
+    ]
+   },
+   "hat": {
+    "start": 0.57,
+    "end": null,
+    "ids": [
+     "hat"
+    ]
+   },
+   "ride": {
+    "start": 0.6,
+    "end": 7.33,
+    "ids": [
+     "ride"
+    ]
+   },
+   "crash": {
+    "start": 2.31,
+    "end": 7.73,
+    "ids": [
+     "crash"
+    ]
+   },
+   "pad": {
+    "start": 0.0,
+    "end": 6.68,
+    "ids": [
+     "pad",
+     "pad_verse"
+    ],
+    "from_start": true
+   },
+   "pluck": {
+    "start": 7.1,
+    "end": null,
+    "ids": [
+     "pulse"
+    ]
+   },
+   "vocal": {
+    "start": 0.0,
+    "end": 13.25,
+    "ids": [
+     "vocal_hum"
+    ],
+    "from_start": true
+   },
+   "fx": {
+    "start": 0.0,
+    "end": 6.68,
+    "ids": [
+     "fx_sweeps",
+     "fx_noise"
+    ],
+    "from_start": true
+   }
+  }
+ },
+ "s9": {
+  "r1": {
+   "fault": "dropout",
+   "bar": 3,
+   "what": "dropout / click",
+   "t": 4.22
+  },
+  "r2": {
+   "fault": "tail",
+   "bar": 9,
+   "what": "reverb tail cut short",
+   "t": 15.12
+  },
+  "r3": {
+   "fault": "late",
+   "bar": 2,
+   "what": "clip a beat late (timing)",
+   "t": 1.88
+  },
+  "r4": {
+   "fault": "same",
+   "bar": null,
+   "what": "identical"
+  }
+ },
+ "s10": {
+  "versions": [
+   "chorus",
+   "delay",
+   "tape",
+   "vinyl",
+   "bitcrush",
+   "reverb",
+   "none"
+  ],
+  "delay_ms": 375,
+  "chorus_rate_hz": 0.8,
+  "tape_wow_hz": 0.6
+ },
+ "s9_meta": {
+  "bpm": 128,
+  "bar_s": 1.875,
+  "bars": 8,
+  "music_end_s": 15.0,
+  "source": "ACE-Step 1.5 XL Turbo, seed 22, plus a per-stem reverb tail"
+ }
+}
